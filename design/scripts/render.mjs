@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+// 易闻 · 模板渲染脚本：把一份文案 JSON 渲染成 PNG。
+// 依赖：Node 18+、playwright（npm i playwright && npx playwright install chromium）
+// 用法：node scripts/render.mjs examples/gpt6-astra.json [输出目录]
+// JSON 结构见 README「给 agent 的出图流程」。
+
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SIZES = {
+  'xhs-cover': [1080, 1440], 'xhs-text': [1080, 1440], 'xhs-body': [1080, 1440], 'xhs-end': [1080, 1440],
+  'x-article': [1500, 600], 'x-post': [1600, 900],
+  'avatar': [400, 400], 'x-banner': [1500, 500], 'xhs-bg': [1500, 1200],
+};
+
+const specPath = process.argv[2];
+if (!specPath) { console.error('用法：node scripts/render.mjs <文案.json> [输出目录]'); process.exit(1); }
+const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+const outDir = path.resolve(process.argv[3] || spec.out_dir || 'out');
+fs.mkdirSync(outDir, { recursive: true });
+
+const browser = await chromium.launch();
+let i = 0;
+for (const p of spec.pages) {
+  i += 1;
+  const size = SIZES[p.template];
+  if (!size) throw new Error(`未知模板：${p.template}`);
+  const data = { skin: p.skin || spec.skin || 'lab', visual: p.visual, slots: p.slots || {} };
+  if (p.photo) data.photo = pathToFileURL(path.resolve(path.dirname(specPath), p.photo)).href;
+  const page = await browser.newPage({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: spec.scale || 1 });
+  await page.addInitScript(d => { window.YIWEN = d; }, data);
+  await page.goto(pathToFileURL(path.join(KIT, 'templates', `${p.template}.html`)).href, { waitUntil: 'networkidle' });
+  if (p.illu) {
+    // 自定义插图：只替换 <svg class="illu"> 里 <defs> 之后的内容，保留墨线/纸形滤镜（id 见模板）。
+    const n = await page.evaluate(src => {
+      const el = document.querySelector('svg.illu'); if (!el) return 0;
+      const defs = el.querySelector('defs'); el.innerHTML = (defs ? defs.outerHTML : '') + src; return 1;
+    }, p.illu);
+    if (!n) throw new Error(`${p.template} 没有可替换的插图（svg.illu）`);
+  }
+  await page.evaluate(() => document.fonts.ready);
+  const file = path.join(outDir, p.out || `${String(i).padStart(2, '0')}-${p.template}.png`);
+  await page.locator('.board').screenshot({ path: file });
+  console.log('✓', file);
+  await page.close();
+}
+await browser.close();

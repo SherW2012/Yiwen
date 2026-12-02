@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>模板 · X Article 封面 1500×600</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+:root{--paper:#F2EDE4;--paper-wall:#EBE3D5;--patch:#F4EDE0;--ink:#24211E;--ink-soft:#5E5850;--ink-body:#2F2B27;--rule:#CFC6B8;--stamp:#F0782F;
+--serif-zh:'Noto Serif SC','Noto Serif CJK SC','Source Han Serif SC','Songti SC',serif;
+--sans-zh:'Noto Sans SC','Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif;
+--serif-en:'Instrument Serif','Times New Roman',serif;
+--mono:'JetBrains Mono','SF Mono',Menlo,monospace;}
+[data-skin="lab"]{--wall:#D9693A;--accent:#B8532A;--under:#D9693A;--name:"易闻 · AI-Lab";--meta:"01-LAB";--tag:"SIGNAL";--ill-bg:#B9C4BE;--ill-disc:#F4EDE0;--ill-line:#24211E;--ill-dot:#D9693A;--ill-ground:#E4D8C7;--sky:#E9D6C4;--band:#EFC6A3;--sun:#D9693A;--water:#D8CABC;--refl:#D9693A}
+[data-skin="frames"]{--wall:#8FA4B8;--accent:#4F6681;--under:#6F86A3;--name:"易闻 · 人像摄影";--meta:"01-FRAMES";--tag:"PORTRAIT";--ill-bg:#2F3A53;--ill-disc:#E9DCC0;--ill-line:#F2E6D6;--ill-dot:#D9A29B;--ill-ground:#222A3D;--sky:#D6DEE6;--band:#BCCAD8;--sun:#8FA4B8;--water:#C7D1DB;--refl:#6F86A3}
+[data-skin="diary"]{--wall:#C99590;--accent:#A0615C;--under:#C99590;--name:"易闻 Sherwood";--meta:"SHERWOOD";--tag:"NOTE";--ill-bg:#EAD7CF;--ill-disc:#FAF3EA;--ill-line:#24211E;--ill-dot:#C99590;--ill-ground:#D6B2AB;--sky:#EDDAD3;--band:#E6C1B8;--sun:#C99590;--water:#DCC6C0;--refl:#C99590}
+html,body{margin:0;padding:0}
+body{background:#D8D2C8}
+.board{position:relative;overflow:hidden;box-sizing:border-box;color:var(--ink);font-family:var(--sans-zh)}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif-zh);font-weight:600}
+.en{font-family:var(--serif-en);font-style:italic}
+.name:empty::after{content:var(--name)}
+.meta:empty::after{content:var(--meta)}
+.tag:empty::after{content:var(--tag)}
+.metabar{position:relative;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:.14em;color:var(--ink-soft);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.stamp{font-family:var(--mono);color:var(--stamp)}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.1}
+.photo{display:none}
+[data-visual="photo"] .illu{display:none}
+[data-visual="photo"] .photo{display:block}
+svg{display:block}
+</style>
+</head>
+<body data-skin="lab" data-visual="illustration">
+
+<div class="board" style="width:1500px;height:600px;background:var(--sky)">
+  <svg viewBox="0 0 1500 600" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><filter id="paper-xa" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="ink-xa" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path d="M -20 380 C 420 372, 975 386, 1520 376 L 1520 478 L -20 478 Z" filter="url(#paper-xa)" style="fill:var(--band)"/><circle cx="1110" cy="447" r="72" filter="url(#paper-xa)" style="fill:var(--sun)"/><path d="M -20 468 C 420 463, 975 474, 1520 466 L 1520 620 L -20 620 Z" filter="url(#paper-xa)" style="fill:var(--water)"/><circle cx="1126" cy="431" r="72" filter="url(#ink-xa)" style="fill:none;stroke:var(--ink);stroke-width:3.5"/><path d="M -10 468 C 420 463, 975 473, 1510 466" filter="url(#ink-xa)" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round"/><path d="M 1050 496 C 1090 493, 1130 497, 1170 494" filter="url(#ink-xa)" style="fill:none;stroke:var(--refl);stroke-width:9;stroke-linecap:round"/><path d="M 1070 520 C 1097 517, 1123 521, 1150 518" filter="url(#ink-xa)" style="fill:none;stroke:var(--refl);stroke-width:7;stroke-linecap:round"/><path d="M 1086 544 C 1102 543, 1118 545, 1130 543" filter="url(#ink-xa)" style="fill:none;stroke:var(--refl);stroke-width:6;stroke-linecap:round"/></svg>
+  <div style="position:absolute;left:110px;top:104px;display:flex;flex-direction:column;gap:20px">
+    <div class="mono" style="font-size:16px;letter-spacing:.18em;color:rgba(36,33,30,.7)">X ARTICLE · <span data-slot="no">NO.000</span> · <span class="meta" data-slot="meta"></span></div>
+    <div class="serif" data-slot="title" style="font-size:72px;line-height:1.22">文章标题，<br>两行以内。</div>
+    <div style="margin-top:-8px"><svg viewBox="0 0 420 22" width="420" height="22" style="overflow:visible" aria-hidden="true"><filter id="ul-xa"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><path d="M 4 11 C 113 6, 252 15, 410 8" filter="url(#ul-xa)" style="fill:none;stroke:var(--refl);stroke-width:4.5;stroke-linecap:round"/></svg></div>
+    <div class="en" style="font-size:30px;color:rgba(36,33,30,.72)">For the light we haven't seen yet.</div>
+  </div>
+  <div class="stamp" data-slot="date" style="position:absolute;right:56px;bottom:34px;font-size:24px">'26 12 02</div>
+  <svg class="grain" style="opacity:0.1" aria-hidden="true"><filter id="grain-xa"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 0 0.12  0 0 0 -1.8 1.05"/></filter><rect width="100%" height="100%" filter="url(#grain-xa)"/></svg>
+</div>
+<script>
+/* 填充方式（任选其一）：
+   1) 预先注入：window.YIWEN = {skin:'lab', visual:'illustration'|'photo', photo:'图片地址', slots:{title:'第一行<br>第二行', ...}}
+   2) URL 参数：?skin=frames&visual=photo
+   data-slot 的内容允许 <br>，其余按纯文字写。空着的 .name/.meta/.tag 会自动显示当前账号的默认值。 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var d = window.YIWEN || {};
+  var skin = d.skin || q.get('skin'); if (skin) document.body.dataset.skin = skin;
+  var vis = d.visual || q.get('visual'); if (vis) document.body.dataset.visual = vis;
+  var slots = d.slots || {};
+  Object.keys(slots).forEach(function(k){
+    document.querySelectorAll('[data-slot="'+k+'"]').forEach(function(el){ el.innerHTML = slots[k]; });
+  });
+  if (d.photo) { var img = document.querySelector('[data-slot-img="photo"]'); if (img) { img.src = d.photo; document.body.dataset.visual = 'photo'; } }
+})();
+</script>
+</body>
+</html>

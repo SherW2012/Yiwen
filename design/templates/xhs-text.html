@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>模板 · 小红书文字封面 1080×1440</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+:root{--paper:#F2EDE4;--paper-wall:#EBE3D5;--patch:#F4EDE0;--ink:#24211E;--ink-soft:#5E5850;--ink-body:#2F2B27;--rule:#CFC6B8;--stamp:#F0782F;
+--serif-zh:'Noto Serif SC','Noto Serif CJK SC','Source Han Serif SC','Songti SC',serif;
+--sans-zh:'Noto Sans SC','Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif;
+--serif-en:'Instrument Serif','Times New Roman',serif;
+--mono:'JetBrains Mono','SF Mono',Menlo,monospace;}
+[data-skin="lab"]{--wall:#D9693A;--accent:#B8532A;--under:#D9693A;--name:"易闻 · AI-Lab";--meta:"01-LAB";--tag:"SIGNAL";--ill-bg:#B9C4BE;--ill-disc:#F4EDE0;--ill-line:#24211E;--ill-dot:#D9693A;--ill-ground:#E4D8C7;--sky:#E9D6C4;--band:#EFC6A3;--sun:#D9693A;--water:#D8CABC;--refl:#D9693A}
+[data-skin="frames"]{--wall:#8FA4B8;--accent:#4F6681;--under:#6F86A3;--name:"易闻 · 人像摄影";--meta:"01-FRAMES";--tag:"PORTRAIT";--ill-bg:#2F3A53;--ill-disc:#E9DCC0;--ill-line:#F2E6D6;--ill-dot:#D9A29B;--ill-ground:#222A3D;--sky:#D6DEE6;--band:#BCCAD8;--sun:#8FA4B8;--water:#C7D1DB;--refl:#6F86A3}
+[data-skin="diary"]{--wall:#C99590;--accent:#A0615C;--under:#C99590;--name:"易闻 Sherwood";--meta:"SHERWOOD";--tag:"NOTE";--ill-bg:#EAD7CF;--ill-disc:#FAF3EA;--ill-line:#24211E;--ill-dot:#C99590;--ill-ground:#D6B2AB;--sky:#EDDAD3;--band:#E6C1B8;--sun:#C99590;--water:#DCC6C0;--refl:#C99590}
+html,body{margin:0;padding:0}
+body{background:#D8D2C8}
+.board{position:relative;overflow:hidden;box-sizing:border-box;color:var(--ink);font-family:var(--sans-zh)}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif-zh);font-weight:600}
+.en{font-family:var(--serif-en);font-style:italic}
+.name:empty::after{content:var(--name)}
+.meta:empty::after{content:var(--meta)}
+.tag:empty::after{content:var(--tag)}
+.metabar{position:relative;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:.14em;color:var(--ink-soft);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.stamp{font-family:var(--mono);color:var(--stamp)}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.1}
+.photo{display:none}
+[data-visual="photo"] .illu{display:none}
+[data-visual="photo"] .photo{display:block}
+svg{display:block}
+</style>
+</head>
+<body data-skin="lab" data-visual="illustration">
+
+<div class="board" style="width:1080px;height:1440px;padding:72px;background:var(--paper);display:flex;flex-direction:column">
+  <div style="position:absolute;left:40px;top:84px"><svg viewBox="0 0 200 200" width="440" height="440" style="overflow:visible" aria-label="易闻 标志" role="img"><defs><filter id="mw1-txh" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="mw2-txh" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><circle cx="100" cy="100" r="84" filter="url(#mw1-txh)" style="fill:var(--wall)"/><polygon points="94,30 134,30 112,166 72,166" filter="url(#mw1-txh)" style="fill:#F4EDE0"/><polygon points="106,8 148,8 121,170 79,170" filter="url(#mw2-txh)" style="fill:none;stroke:#24211E;stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/><path d="M 62 82 C 90 79, 121 84, 154 78" filter="url(#mw2-txh)" style="fill:none;stroke:#24211E;stroke-width:5;stroke-linecap:round"/></svg></div>
+  <div class="metabar"><span class="meta" data-slot="meta"></span><span data-slot="no">NO.000 · 栏目</span><span data-slot="tag">OPINION</span></div>
+  <div class="mono" data-slot="label" style="position:relative;margin-top:400px;font-size:22px;letter-spacing:.06em;color:var(--ink-soft)">关于 ______，和 ______</div>
+  <h1 class="serif" data-slot="title" style="position:relative;margin:28px 0 0;font-size:104px;line-height:1.18">一句观点，<br>两行以内。</h1>
+  <div class="serif" data-slot="accent" style="position:relative;margin-top:44px;font-size:56px;line-height:1.3;color:var(--accent)">真正想说的那句，<br>放在这里。</div>
+  <div style="position:relative;margin-top:2px"><svg viewBox="0 0 260 22" width="260" height="22" style="overflow:visible" aria-hidden="true"><filter id="ul-tx"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><path d="M 4 11 C 70 6, 156 15, 250 8" filter="url(#ul-tx)" style="fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round"/></svg></div>
+  <div class="en" data-slot="english" style="position:relative;margin-top:30px;font-size:40px;color:var(--ink-soft)">one line in english, if you like.</div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;position:relative"><div style="display:flex;align-items:center;gap:18px"><svg viewBox="0 0 200 200" width="60" height="60" style="overflow:visible" aria-label="易闻 标志" role="img"><defs><filter id="mw1-tx" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="mw2-tx" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><circle cx="100" cy="100" r="84" filter="url(#mw1-tx)" style="fill:var(--wall)"/><polygon points="94,30 134,30 112,166 72,166" filter="url(#mw1-tx)" style="fill:#F4EDE0"/><polygon points="106,8 148,8 121,170 79,170" filter="url(#mw2-tx)" style="fill:none;stroke:#24211E;stroke-width:9;stroke-linejoin:round;stroke-linecap:round"/><path d="M 62 82 C 90 79, 121 84, 154 78" filter="url(#mw2-tx)" style="fill:none;stroke:#24211E;stroke-width:9;stroke-linecap:round"/></svg><span class="serif name" data-slot="account" style="font-size:26px"></span></div><span class="mono" data-slot="page" style="font-size:22px;letter-spacing:.12em;color:var(--ink-soft)">01 / 06</span></div>
+  <svg class="grain" style="opacity:0.1" aria-hidden="true"><filter id="grain-tx"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 0 0.12  0 0 0 -1.8 1.05"/></filter><rect width="100%" height="100%" filter="url(#grain-tx)"/></svg>
+</div>
+<script>
+/* 填充方式（任选其一）：
+   1) 预先注入：window.YIWEN = {skin:'lab', visual:'illustration'|'photo', photo:'图片地址', slots:{title:'第一行<br>第二行', ...}}
+   2) URL 参数：?skin=frames&visual=photo
+   data-slot 的内容允许 <br>，其余按纯文字写。空着的 .name/.meta/.tag 会自动显示当前账号的默认值。 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var d = window.YIWEN || {};
+  var skin = d.skin || q.get('skin'); if (skin) document.body.dataset.skin = skin;
+  var vis = d.visual || q.get('visual'); if (vis) document.body.dataset.visual = vis;
+  var slots = d.slots || {};
+  Object.keys(slots).forEach(function(k){
+    document.querySelectorAll('[data-slot="'+k+'"]').forEach(function(el){ el.innerHTML = slots[k]; });
+  });
+  if (d.photo) { var img = document.querySelector('[data-slot-img="photo"]'); if (img) { img.src = d.photo; document.body.dataset.visual = 'photo'; } }
+})();
+</script>
+</body>
+</html>

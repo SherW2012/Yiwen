@@ -1,0 +1,129 @@
+{
+ "skin": "lab",
+ "scale": 1,
+ "pages": [
+  {
+   "template": "xhs-cover",
+   "out": "01-cover.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "date": "'26 12 02",
+    "caption": "fig. — 三颗药，靠近一个细胞",
+    "title": "谷歌开源细胞模型：<br>先让 AI 替细胞试药。",
+    "lede": "CellGemma 输入细胞状态和一种药，预测细胞会怎么变。<br>一张显卡能跑，权重免费开放。",
+    "page": "01 / 07"
+   },
+   "illu": "<rect width='936' height='600' style='fill:var(--ill-bg)'/><circle cx='610' cy='262' r='158' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='624' cy='248' r='158' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:3.5'/><circle cx='648' cy='286' r='42' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:3'/><circle cx='214' cy='214' r='13' filter='url(#paper-cv)' style='fill:var(--ill-dot)'/><circle cx='306' cy='246' r='10' filter='url(#paper-cv)' style='fill:var(--ill-dot)'/><circle cx='384' cy='268' r='7' filter='url(#paper-cv)' style='fill:var(--ill-dot)'/><path d='M -20 508 C 300 502, 636 514, 960 505 L 960 620 L -20 620 Z' filter='url(#paper-cv)' style='fill:var(--ill-ground)'/><path d='M -10 508 C 300 503, 636 513, 946 505' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:3;stroke-linecap:round'/>"
+  },
+  {
+   "template": "xhs-body",
+   "out": "02-what.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "page": "02 / 07",
+    "section": "01 — 是什么",
+    "heading": "预测：加了药，细胞会怎么变",
+    "body": "给它一个细胞当前的状态（最活跃的 1000 个基因），再告诉它加什么药、改哪个基因，它会列出哪些基因会变活跃、哪些会变安静。它不聊天，只做这一件事。",
+    "key1-label": "干预",
+    "key1": "小分子药、细胞因子、CRISPR 基因编辑、真实治疗",
+    "key2-label": "训练",
+    "key2": "超过 5.64 亿个细胞状态",
+    "key3-label": "输出",
+    "key3": "一串会上调 / 下调的基因，按变化排序",
+    "key4-label": "用途",
+    "key4": "做实验前，先给候选药物和基因靶点排序",
+    "quote": "它不替代实验，<br>它帮你决定先做哪个实验。"
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "03-small.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "page": "03 / 07",
+    "section": "02 — 不同在哪",
+    "heading": "小到一张显卡就能跑",
+    "body": "谷歌去年的细胞模型 C2S-Scale 有 270 亿参数。CellGemma 基于 Gemma 4 E4B，体量约是它的六分之一，实验室用一台工作站就能在本地跑，数据不用传到云上。",
+    "key1-label": "许可",
+    "key1": "Apache 2.0，可以免费商用",
+    "key2-label": "硬件",
+    "key2": "一张现代工作站显卡",
+    "key3-label": "效果",
+    "key3": "32 项评测全胜，真实信号多抓近 50%",
+    "key4-label": "对照",
+    "key4": "对照组：直接拿这种干预的平均效果去猜",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "04-evidence.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "page": "04 / 07",
+    "section": "03 — 实测",
+    "heading": "实测：帮 CAR T 认出癌细胞",
+    "body": "CAR T 是改造过的免疫细胞，靠癌细胞表面一个叫 GPNMB 的蛋白认出目标。有些甲状腺癌细胞几乎没有 GPNMB，就躲了过去。研究者用 CellGemma 找能让 GPNMB 变多的药。",
+    "key1-label": "筛选",
+    "key1": "100 多万次模拟：约 2 万个基因、1.5 万种药",
+    "key2-label": "验证",
+    "key2": "几种入选药物让癌细胞上的 GPNMB 变多",
+    "key3-label": "结果",
+    "key3": "先用药，CAR T 能清掉；单用 CAR T 清不掉",
+    "key4-label": "局限",
+    "key4": "只在培养皿里的细胞系做过，不是人体结果",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "05-who.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "page": "05 / 07",
+    "section": "04 — 谁能用",
+    "heading": "做生物的能用，做 AI 的值得学",
+    "body": "它面向做药和做基础研究的人：动手做实验前，先在电脑里给候选药物和基因靶点排个序，把有限的经费花在更可能成功的实验上。",
+    "key1-label": "研究者",
+    "key1": "筛药、筛靶点、看两个基因同时改的效果",
+    "key2-label": "AI 从业者",
+    "key2": "学它怎么把 2 万个基因各做成一个 token",
+    "key3-label": "普通读者",
+    "key3": "看懂 AI 制药现在走到了哪一步",
+    "key4-label": "不适合",
+    "key4": "临床诊断、给病人选药",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "06-try.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "page": "06 / 07",
+    "section": "05 — 怎么上手",
+    "heading": "不写代码，网页里就能试",
+    "body": "在 Hugging Face 搜 google/cellgemma，打开它的 Space，在网页里选一种药或一个基因，就能看到预测。想自己跑，就下载权重，照官方文档用 Transformers 推理。",
+    "key1-label": "网页",
+    "key1": "Hugging Face Space：google/cellgemma",
+    "key2-label": "也能试",
+    "key2": "Google Colab、Google AI Studio",
+    "key3-label": "权重",
+    "key3": "google/cellgemma-e4b",
+    "key4-label": "注意",
+    "key4": "输入格式固定；输出是基因列表，要自己解读",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-end",
+   "out": "07-take.png",
+   "slots": {
+    "no": "CELLGEMMA · MODEL",
+    "page": "07 / 07",
+    "date": "'26 12 02",
+    "take": "我看好的是它够小：<br>一张显卡就能筛药，<br>小实验室也用得上。<br>但它只在培养皿里证明过自己。"
+   }
+  }
+ ]
+}

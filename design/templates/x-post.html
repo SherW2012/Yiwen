@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>模板 · X 配图 1600×900</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+:root{--paper:#F2EDE4;--paper-wall:#EBE3D5;--patch:#F4EDE0;--ink:#24211E;--ink-soft:#5E5850;--ink-body:#2F2B27;--rule:#CFC6B8;--stamp:#F0782F;
+--serif-zh:'Noto Serif SC','Noto Serif CJK SC','Source Han Serif SC','Songti SC',serif;
+--sans-zh:'Noto Sans SC','Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif;
+--serif-en:'Instrument Serif','Times New Roman',serif;
+--mono:'JetBrains Mono','SF Mono',Menlo,monospace;}
+[data-skin="lab"]{--wall:#D9693A;--accent:#B8532A;--under:#D9693A;--name:"易闻 · AI-Lab";--meta:"01-LAB";--tag:"SIGNAL";--ill-bg:#B9C4BE;--ill-disc:#F4EDE0;--ill-line:#24211E;--ill-dot:#D9693A;--ill-ground:#E4D8C7;--sky:#E9D6C4;--band:#EFC6A3;--sun:#D9693A;--water:#D8CABC;--refl:#D9693A}
+[data-skin="frames"]{--wall:#8FA4B8;--accent:#4F6681;--under:#6F86A3;--name:"易闻 · 人像摄影";--meta:"01-FRAMES";--tag:"PORTRAIT";--ill-bg:#2F3A53;--ill-disc:#E9DCC0;--ill-line:#F2E6D6;--ill-dot:#D9A29B;--ill-ground:#222A3D;--sky:#D6DEE6;--band:#BCCAD8;--sun:#8FA4B8;--water:#C7D1DB;--refl:#6F86A3}
+[data-skin="diary"]{--wall:#C99590;--accent:#A0615C;--under:#C99590;--name:"易闻 Sherwood";--meta:"SHERWOOD";--tag:"NOTE";--ill-bg:#EAD7CF;--ill-disc:#FAF3EA;--ill-line:#24211E;--ill-dot:#C99590;--ill-ground:#D6B2AB;--sky:#EDDAD3;--band:#E6C1B8;--sun:#C99590;--water:#DCC6C0;--refl:#C99590}
+html,body{margin:0;padding:0}
+body{background:#D8D2C8}
+.board{position:relative;overflow:hidden;box-sizing:border-box;color:var(--ink);font-family:var(--sans-zh)}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif-zh);font-weight:600}
+.en{font-family:var(--serif-en);font-style:italic}
+.name:empty::after{content:var(--name)}
+.meta:empty::after{content:var(--meta)}
+.tag:empty::after{content:var(--tag)}
+.metabar{position:relative;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:.14em;color:var(--ink-soft);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.stamp{font-family:var(--mono);color:var(--stamp)}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.1}
+.photo{display:none}
+[data-visual="photo"] .illu{display:none}
+[data-visual="photo"] .photo{display:block}
+svg{display:block}
+</style>
+</head>
+<body data-skin="lab" data-visual="illustration">
+
+<div class="board" style="width:1600px;height:900px;padding:64px;background:var(--paper);display:grid;grid-template-columns:680px minmax(0,1fr);gap:72px">
+  <div style="position:relative;overflow:hidden;background:var(--ill-bg)">
+    <svg class="illu" viewBox="0 0 680 772" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><filter id="paper-xp" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="ink-xp" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><circle cx="400" cy="290" r="122" filter="url(#paper-xp)" style="fill:var(--ill-disc)"/><ellipse cx="360" cy="306" rx="300" ry="86" transform="rotate(-14 360 306)" filter="url(#ink-xp)" style="fill:none;stroke:var(--ill-line);stroke-width:3.5"/><circle cx="82" cy="345" r="17" filter="url(#paper-xp)" style="fill:var(--ill-dot)"/><path d="M -20 640 C 218 634, 462 646, 704 637 L 704 792 L -20 792 Z" filter="url(#paper-xp)" style="fill:var(--ill-ground)"/><path d="M -10 640 C 218 635, 462 645, 690 637" filter="url(#ink-xp)" style="fill:none;stroke:var(--ill-line);stroke-width:3;stroke-linecap:round"/></svg>
+    <img class="photo" data-slot-img="photo" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <div class="stamp" data-slot="date" style="position:absolute;right:26px;bottom:22px;font-size:26px">'26 12 02</div>
+  </div>
+  <div style="display:flex;flex-direction:column">
+    <div class="metabar" style="font-size:18px;padding-bottom:16px"><span class="meta" data-slot="meta"></span><span data-slot="no">NO.000 · 栏目</span><span class="tag" data-slot="tag"></span></div>
+    <h1 class="serif" data-slot="title" style="margin:72px 0 0;font-size:66px;line-height:1.25">谁做了什么，<br>它能干什么。</h1>
+    <p data-slot="lede" style="margin:32px 0 0;font-size:26px;line-height:1.7;color:var(--ink-soft)">引子：最重要的一个事实，再说长文里有什么 ↓</p>
+    <div class="en" style="margin-top:28px;font-size:32px;color:var(--ink-soft)">For the light we haven't seen yet.</div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:16px"><svg viewBox="0 0 200 200" width="56" height="56" style="overflow:visible" aria-label="易闻 标志" role="img"><defs><filter id="mw1-xpf" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="mw2-xpf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><circle cx="100" cy="100" r="84" filter="url(#mw1-xpf)" style="fill:var(--wall)"/><polygon points="94,30 134,30 112,166 72,166" filter="url(#mw1-xpf)" style="fill:#F4EDE0"/><polygon points="106,8 148,8 121,170 79,170" filter="url(#mw2-xpf)" style="fill:none;stroke:#24211E;stroke-width:9;stroke-linejoin:round;stroke-linecap:round"/><path d="M 62 82 C 90 79, 121 84, 154 78" filter="url(#mw2-xpf)" style="fill:none;stroke:#24211E;stroke-width:9;stroke-linecap:round"/></svg><span class="serif" style="font-size:24px">易闻 Sherwood</span><span class="mono" style="font-size:18px;color:var(--ink-soft);margin-left:8px">@SheeranWong</span></div>
+  </div>
+  <svg class="grain" style="opacity:0.1" aria-hidden="true"><filter id="grain-xp"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 0 0.12  0 0 0 -1.8 1.05"/></filter><rect width="100%" height="100%" filter="url(#grain-xp)"/></svg>
+</div>
+<script>
+/* 填充方式（任选其一）：
+   1) 预先注入：window.YIWEN = {skin:'lab', visual:'illustration'|'photo', photo:'图片地址', slots:{title:'第一行<br>第二行', ...}}
+   2) URL 参数：?skin=frames&visual=photo
+   data-slot 的内容允许 <br>，其余按纯文字写。空着的 .name/.meta/.tag 会自动显示当前账号的默认值。 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var d = window.YIWEN || {};
+  var skin = d.skin || q.get('skin'); if (skin) document.body.dataset.skin = skin;
+  var vis = d.visual || q.get('visual'); if (vis) document.body.dataset.visual = vis;
+  var slots = d.slots || {};
+  Object.keys(slots).forEach(function(k){
+    document.querySelectorAll('[data-slot="'+k+'"]').forEach(function(el){ el.innerHTML = slots[k]; });
+  });
+  if (d.photo) { var img = document.querySelector('[data-slot-img="photo"]'); if (img) { img.src = d.photo; document.body.dataset.visual = 'photo'; } }
+})();
+</script>
+</body>
+</html>

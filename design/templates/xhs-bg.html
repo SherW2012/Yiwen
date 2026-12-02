@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>品牌资产 · 小红书主页背景 1500×1200（不放文字）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+:root{--paper:#F2EDE4;--paper-wall:#EBE3D5;--patch:#F4EDE0;--ink:#24211E;--ink-soft:#5E5850;--ink-body:#2F2B27;--rule:#CFC6B8;--stamp:#F0782F;
+--serif-zh:'Noto Serif SC','Noto Serif CJK SC','Source Han Serif SC','Songti SC',serif;
+--sans-zh:'Noto Sans SC','Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif;
+--serif-en:'Instrument Serif','Times New Roman',serif;
+--mono:'JetBrains Mono','SF Mono',Menlo,monospace;}
+[data-skin="lab"]{--wall:#D9693A;--accent:#B8532A;--under:#D9693A;--name:"易闻 · AI-Lab";--meta:"01-LAB";--tag:"SIGNAL";--ill-bg:#B9C4BE;--ill-disc:#F4EDE0;--ill-line:#24211E;--ill-dot:#D9693A;--ill-ground:#E4D8C7;--sky:#E9D6C4;--band:#EFC6A3;--sun:#D9693A;--water:#D8CABC;--refl:#D9693A}
+[data-skin="frames"]{--wall:#8FA4B8;--accent:#4F6681;--under:#6F86A3;--name:"易闻 · 人像摄影";--meta:"01-FRAMES";--tag:"PORTRAIT";--ill-bg:#2F3A53;--ill-disc:#E9DCC0;--ill-line:#F2E6D6;--ill-dot:#D9A29B;--ill-ground:#222A3D;--sky:#D6DEE6;--band:#BCCAD8;--sun:#8FA4B8;--water:#C7D1DB;--refl:#6F86A3}
+[data-skin="diary"]{--wall:#C99590;--accent:#A0615C;--under:#C99590;--name:"易闻 Sherwood";--meta:"SHERWOOD";--tag:"NOTE";--ill-bg:#EAD7CF;--ill-disc:#FAF3EA;--ill-line:#24211E;--ill-dot:#C99590;--ill-ground:#D6B2AB;--sky:#EDDAD3;--band:#E6C1B8;--sun:#C99590;--water:#DCC6C0;--refl:#C99590}
+html,body{margin:0;padding:0}
+body{background:#D8D2C8}
+.board{position:relative;overflow:hidden;box-sizing:border-box;color:var(--ink);font-family:var(--sans-zh)}
+.mono{font-family:var(--mono)}
+.serif{font-family:var(--serif-zh);font-weight:600}
+.en{font-family:var(--serif-en);font-style:italic}
+.name:empty::after{content:var(--name)}
+.meta:empty::after{content:var(--meta)}
+.tag:empty::after{content:var(--tag)}
+.metabar{position:relative;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:.14em;color:var(--ink-soft);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.stamp{font-family:var(--mono);color:var(--stamp)}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.1}
+.photo{display:none}
+[data-visual="photo"] .illu{display:none}
+[data-visual="photo"] .photo{display:block}
+svg{display:block}
+[data-skin="lab"] .bgv{--d-sky:#33384D;--d-b1:#45455A;--d-b2:#76606A;--d-sun:#D9693A;--d-water:#2B2C3A;--d-refl:#D9693A}
+[data-skin="frames"] .bgv{--d-sky:#222A3D;--d-b1:#2F3A53;--d-b2:#4C5D7C;--d-sun:#DCE4EC;--d-water:#1D2333;--d-refl:#C3D2E2}
+[data-skin="diary"] .bgv{--d-sky:#3F3C50;--d-b1:#5A5368;--d-b2:#7E6E7E;--d-sun:#ECC6BE;--d-water:#48414F;--d-refl:#E3B2AA}</style>
+</head>
+<body data-skin="lab" data-visual="illustration">
+
+<div class="board bgv" style="width:1500px;height:1200px;background:var(--d-sky)">
+  <svg viewBox="0 0 1500 1200" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><filter id="paper-bg" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="ink-bg" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <path d="M -30 540 C 400 528, 900 550, 1530 536 L 1530 880 L -30 880 Z" filter="url(#paper-bg)" style="fill:var(--d-b1)"/>
+    <path d="M -30 762 C 400 754, 1000 770, 1530 758 L 1530 880 L -30 880 Z" filter="url(#paper-bg)" style="fill:var(--d-b2)"/>
+    <circle cx="1085" cy="862" r="76" filter="url(#paper-bg)" style="fill:var(--d-sun)"/>
+    <path d="M -30 864 C 400 860, 900 870, 1530 862 L 1530 1230 L -30 1230 Z" filter="url(#paper-bg)" style="fill:var(--d-water)"/>
+    <circle cx="1100" cy="848" r="76" filter="url(#ink-bg)" style="fill:none;stroke:#F2E6D6;stroke-width:3.5"/>
+    <path d="M -10 864 C 400 860, 900 870, 1510 862" filter="url(#ink-bg)" style="fill:none;stroke:#F2E6D6;stroke-width:3;stroke-linecap:round;opacity:.85"/>
+    <path d="M 1020 892 C 1070 889, 1120 893, 1160 890" filter="url(#ink-bg)" style="fill:none;stroke:var(--d-refl);stroke-width:9;stroke-linecap:round"/>
+    <path d="M 1040 918 C 1074 915, 1104 919, 1136 916" filter="url(#ink-bg)" style="fill:none;stroke:var(--d-refl);stroke-width:7;stroke-linecap:round"/>
+    <path d="M 1056 942 C 1074 941, 1090 943, 1108 941" filter="url(#ink-bg)" style="fill:none;stroke:var(--d-refl);stroke-width:6;stroke-linecap:round"/>
+    <circle cx="230" cy="150" r="3" style="fill:#F2E6D6;opacity:.7"/><circle cx="660" cy="96" r="2.5" style="fill:#F2E6D6;opacity:.55"/><circle cx="1330" cy="220" r="3.5" style="fill:#F2E6D6;opacity:.6"/>
+  </svg>
+  <svg class="grain" style="opacity:0.08" aria-hidden="true"><filter id="grain-bg"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 0.86  0 0 0 -1.8 1.05"/></filter><rect width="100%" height="100%" filter="url(#grain-bg)"/></svg>
+</div>
+<script>
+/* 填充方式（任选其一）：
+   1) 预先注入：window.YIWEN = {skin:'lab', visual:'illustration'|'photo', photo:'图片地址', slots:{title:'第一行<br>第二行', ...}}
+   2) URL 参数：?skin=frames&visual=photo
+   data-slot 的内容允许 <br>，其余按纯文字写。空着的 .name/.meta/.tag 会自动显示当前账号的默认值。 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var d = window.YIWEN || {};
+  var skin = d.skin || q.get('skin'); if (skin) document.body.dataset.skin = skin;
+  var vis = d.visual || q.get('visual'); if (vis) document.body.dataset.visual = vis;
+  var slots = d.slots || {};
+  Object.keys(slots).forEach(function(k){
+    document.querySelectorAll('[data-slot="'+k+'"]').forEach(function(el){ el.innerHTML = slots[k]; });
+  });
+  if (d.photo) { var img = document.querySelector('[data-slot-img="photo"]'); if (img) { img.src = d.photo; document.body.dataset.visual = 'photo'; } }
+})();
+</script>
+</body>
+</html>
