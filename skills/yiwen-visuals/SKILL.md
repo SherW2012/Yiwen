@@ -11,7 +11,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 每个主题的图都不一样。
 
-- **每篇都一样的：** 标志、账号色、字体、手作方法（平涂、墨线、错位、颗粒）、版式节奏、行文风格、slogan、尾页引导语和尾页日落。
+- **每篇都一样的：** 标志、账号色、字体、手作方法（平涂、墨线、错位、颗粒）、版式节奏、行文风格、slogan 和尾页日落。
 - **每篇都要重新画的：** 封面插画、正文图解，以及图里画的东西和用的结构。
 - **CellGemma 画了一个细胞，是因为那篇讲细胞。** 下一篇讲 Agent、芯片、某个 App，就要从那篇的核心事实里找能画的东西，简化成几何形，再用这套风格画出来。
 - **切忌：**
@@ -76,8 +76,8 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 - **xhs-cover**：`no` `tag` `date` `caption` `title` `lede` `page`；照片用 `photo`
 - **xhs-text**：`no` `tag` `label` `title` `accent` `english` `page`
-- **xhs-body**：`no` `page` `section` `heading` `body` `key1`–`key4` `key1-label`–`key4-label` `quote`
-- **xhs-end**：`no` `page` `take` `cta` `date`
+- **xhs-body**：`no` `page` `section` `heading` `body` `key1`–`key4` `key1-label`–`key4-label` `quote`；可选配图 `figure` 或 `shot` + `shot-caption`（见 3.4）
+- **xhs-end**：`no` `page` `p1` `p2` `p3`（记住三点）`take`（我的判断）`date`。写法见 yiwen-copywriting 的「尾页怎么写」；缺任何一项，渲染时都会报错
 - **x-post**：`no` `tag` `title` `lede` `date`；照片用 `photo`
 
 填写约定：
@@ -86,6 +86,18 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 - 日期戳的格式是 `'YY MM DD`。
 - 页码写成 `01 / 07`。
 - `quote` 和要点行留空（`""`）时，整块会自动隐藏。
+
+## 3.4 小红书正文页配图（可选）
+
+正文页不一定全是字。图比文字更好懂时，可以在要点下面加一张配图；**内容不需要，就不要硬加。** 一页最多一张；有配图的页面，要点最好减到 2–3 行，和图重复的那行删掉。
+
+| 类型 | 什么时候用 | 怎么做 |
+|---|---|---|
+| 图解 | 结构、流程、前后变化 | `"figure": "<svg 元素>"`。画布 936×520，画法同 X Article 图解：纸块、错位墨线、手绘箭头 `url(#arrow)`，账号色只用一处 |
+| 指标图 | 跑分、价格、增长等数字对比 | **按我们的风格重画**，不贴厂商原图：平涂柱子 + 墨线基线 + 数值标签，本文主角用账号色，对手用纸块色 |
+| 真实截图 | 新闻人物、事件现场、产品界面 | `"shot": "截图路径"`，`shot-caption` 写来源。截图保留原样，模板会装进纸色卡纸和错开的墨线框。只截需要的部分；必须真实，不 P 图 |
+
+不放氛围图和装饰图。示例：`design/examples/ergo.json`，第 3 页是图解，第 4 页是重画的指标图，第 2、5、6 页不配图。截图样张：`design/previews/xhs-body--shot-sample.jpg`。
 
 ## 3.5 X Article：封面 + 正文图解
 

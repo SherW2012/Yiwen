@@ -1,0 +1,134 @@
+{
+ "skin": "lab",
+ "scale": 1,
+ "pages": [
+  {
+   "template": "xhs-cover",
+   "out": "01-cover.png",
+   "illu": "<rect width='936' height='600' style='fill:var(--ill-bg)'/><path d='M -10 236 C 120 230, 210 184, 282 174 C 362 166, 386 292, 506 286 C 596 282, 620 242, 730 230 C 810 220, 880 196, 950 190' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:3;stroke-linecap:round'/><circle cx='170' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='226' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='282' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='338' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='394' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='450' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='506' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='562' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='618' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='674' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='730' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='786' cy='118' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='170' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='226' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='338' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='394' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='450' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='506' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='562' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='618' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='674' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='730' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='786' cy='174' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='170' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='226' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='282' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='338' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='394' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='450' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='506' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='562' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='618' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='674' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='786' cy='230' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='170' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='226' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='282' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='338' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='394' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='450' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='562' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='618' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='674' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='730' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='786' cy='286' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='170' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='226' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='282' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='338' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='394' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='450' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='506' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='562' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='618' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='674' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='730' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='786' cy='342' r='13' filter='url(#paper-cv)' style='fill:var(--ill-disc)'/><circle cx='282' cy='174' r='17' filter='url(#paper-cv)' style='fill:var(--ill-dot)'/><circle cx='506' cy='286' r='17' filter='url(#paper-cv)' style='fill:var(--ill-dot)'/><circle cx='730' cy='230' r='17' filter='url(#paper-cv)' style='fill:var(--ill-dot)'/><circle cx='289' cy='167' r='17' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:2.5'/><circle cx='513' cy='279' r='17' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:2.5'/><circle cx='737' cy='223' r='17' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:2.5'/><path d='M -20 470 C 300 464, 636 476, 960 467 L 960 620 L -20 620 Z' filter='url(#paper-cv)' style='fill:var(--ill-ground)'/><path d='M -10 470 C 300 465, 636 475, 946 467' filter='url(#ink-cv)' style='fill:none;stroke:var(--ill-line);stroke-width:3;stroke-linecap:round'/>",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "date": "'26 12 02",
+    "caption": "fig. — 二十盏纸灯，每次只亮一盏",
+    "title": "亚马逊开源 Ergo：<br>给 Agent 跑长任务。",
+    "lede": "1.1 万亿参数，每次只用 550 亿；输入 $1 / 百万 token。<br>权重可下载、可商用。",
+    "page": "01 / 07"
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "02-what.png",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "page": "02 / 07",
+    "section": "01 — 是什么",
+    "heading": "亚马逊第一个自研开源模型",
+    "body": "12 月 1 日，亚马逊发布 Ergo。这是它第一次公开自己训练的模型权重：权重就是模型本身，可以下载到自己的服务器上跑、改，也能拿去做商业产品。",
+    "key1-label": "擅长",
+    "key1": "写代码；按设计文档做出可用的功能",
+    "key2-label": "长任务",
+    "key2": "多步骤自己干完，适合 Agent",
+    "key3-label": "上下文",
+    "key3": "100 万 token，单次最多输出约 13 万",
+    "key4-label": "以前",
+    "key4": "亚马逊只托管别家开源模型，如 DeepSeek",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "03-fast.png",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "page": "03 / 07",
+    "section": "02 — 快和便宜",
+    "heading": "1.1 万亿参数，每次只用 5%",
+    "body": "Ergo 是 MoE（混合专家）结构：模型里有很多“专家”，每处理一个 token 只叫醒其中几个。所以总参数很大，实际算的只有约 550 亿，又快又省。",
+    "key1-label": "价格",
+    "key1": "每百万 token：输入 $1，输出 $3",
+    "key2-label": "速度",
+    "key2": "Bedrock 上每秒输出 400+ token",
+    "key3-label": "Turbo",
+    "key3": "新芯片 Trainium3SR，约 2200 token/秒（预览）",
+    "key4-label": "芯片",
+    "key4": "",
+    "quote": ""
+   },
+   "figure": "<g filter='url(#paper-fg)'><rect class='blk' x='10' y='205' width='190' height='110'/></g><rect class='ink' x='22' y='195' width='190' height='110' filter='url(#ink-fg)'/><text class='lbl-en' x='105' y='274' text-anchor='middle'>token</text><path class='ink' d='M 222 262 C 240 258, 252 264, 266 260' marker-end='url(#arrow)' filter='url(#ink-fg)'/><g filter='url(#paper-fg)'><circle class='blk' cx='326' cy='262' r='58'/></g><circle class='ink' cx='336' cy='254' r='58' filter='url(#ink-fg)'/><text class='lbl' x='326' y='276' text-anchor='middle'>路由</text><path class='ink' d='M 386 254 C 430 236, 520 269, 625 243' marker-end='url(#arrow)' filter='url(#ink-fg)'/><g filter='url(#paper-fg)'><rect class='blk' x='420' y='140' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='492' y='140' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='564' y='140' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='636' y='140' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='708' y='140' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='420' y='212' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='492' y='212' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='564' y='212' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='acc' x='636' y='212' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='708' y='212' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='420' y='284' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='492' y='284' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='564' y='284' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='636' y='284' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='708' y='284' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='420' y='356' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='492' y='356' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='564' y='356' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='636' y='356' width='54' height='54'/></g><g filter='url(#paper-fg)'><rect class='blk' x='708' y='356' width='54' height='54'/></g><rect class='ink' x='406' y='114' width='372' height='300' filter='url(#ink-fg)'/><text class='note' x='406' y='92' text-anchor='start'>1.1 万亿参数 · 很多“专家”</text><text class='note' x='406' y='462' text-anchor='start'>每个 token 只用约 550 亿（5%）</text><path class='ink' d='M 788 239 C 806 235, 818 243, 830 239' marker-end='url(#arrow)' filter='url(#ink-fg)'/><g filter='url(#paper-fg)'><rect class='blk' x='840' y='194' width='90' height='90'/></g><text class='lbl' x='885' y='253' text-anchor='middle' style='font-size:32px'>输出</text>"
+  },
+  {
+   "template": "xhs-body",
+   "out": "04-score.png",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "page": "04 / 07",
+    "section": "03 — 实力",
+    "heading": "美国开源第一，全球还差一点",
+    "body": "以下成绩都来自亚马逊自己的测试。在美国的开源模型里，它在 7 项编程评测上都排第一；放到全球开源模型里，只有 4 项第一，中国模型 Kimi 仍有领先的项目。",
+    "key1-label": "美国开源",
+    "key1": "7 项编程评测全部第一",
+    "key2-label": "全部开源",
+    "key2": "7 项里 4 项第一",
+    "key3-label": "",
+    "key3": "",
+    "key4-label": "注意",
+    "key4": "都是厂商自报，还没有第三方复测",
+    "quote": ""
+   },
+   "figure": "<text class='lbl-en' x='224' y='196' text-anchor='end'>Ergo</text><g filter='url(#paper-fg)'><rect class='acc' x='250' y='140' width='490' height='84'/></g><text class='lbl' x='759.72' y='196' text-anchor='start'>74.2%</text><text class='note' x='224' y='346' text-anchor='end' style='font-size:28px;fill:var(--ink)'>Kimi K3.1 Pro</text><g filter='url(#paper-fg)'><rect class='blk' x='250' y='290' width='514' height='84'/></g><rect class='ink' x='262' y='280' width='514' height='84' filter='url(#ink-fg)'/><text class='lbl' x='794.14' y='346' text-anchor='start'>77.9%</text><path class='ink' d='M 250 110 C 247 220, 253 330, 250 410' filter='url(#ink-fg)'/><text class='note' x='250' y='460' text-anchor='start'>DeepSWE · 亚马逊自报</text>"
+  },
+  {
+   "template": "xhs-body",
+   "out": "05-why.png",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "page": "05 / 07",
+    "section": "04 — 为什么开源",
+    "heading": "卖点：数据不用交给模型公司",
+    "body": "亚马逊的说法：企业把提示词和数据发给闭源模型公司，这些“上下文尾气”可能被对方利用；权重在自己手里，数据就不出门。TechCrunch 认为这更像营销说法。",
+    "key1-label": "自己跑",
+    "key1": "下载权重，用 SGLang 或 vLLM 部署",
+    "key2-label": "托管",
+    "key2": "Amazon Bedrock，称不留存、不拿去训练",
+    "key3-label": "门槛",
+    "key3": "按 8 位精度估算，权重约 1.1TB，需多卡服务器",
+    "key4-label": "许可",
+    "key4": "可商用；年营收超 2000 万美元的模型服务商需另签",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-body",
+   "out": "06-who.png",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "page": "06 / 07",
+    "section": "05 — 谁能用",
+    "heading": "开发者和企业先用得上",
+    "body": "个人想在自己电脑上跑它不现实。更实际的用法：开发者在 Bedrock 上按量调用，或者直接在亚马逊的 AI 编程工具 Kiro 里用；有算力的团队下载权重，自己部署和微调。",
+    "key1-label": "开发者",
+    "key1": "Bedrock 按量付费；Kiro 里直接用",
+    "key2-label": "企业",
+    "key2": "下载权重，在自己机房部署、微调",
+    "key3-label": "做 Agent",
+    "key3": "拿它跑长任务，对比 Claude、GPT 的成本",
+    "key4-label": "不适合",
+    "key4": "想在个人电脑上本地跑的人",
+    "quote": ""
+   }
+  },
+  {
+   "template": "xhs-end",
+   "out": "07-take.png",
+   "slots": {
+    "no": "ERGO · MODEL",
+    "page": "07 / 07",
+    "date": "'26 12 02",
+    "p1": "亚马逊第一个自研开源权重模型，可下载、可商用",
+    "p2": "1.1 万亿参数，每次只用 5%；输入 $1 / 百万 token",
+    "p3": "跑分是亚马逊自报的，DeepSWE 仍落后 Kimi",
+    "take": "看好：拿它跑长任务的 Agent，<br>因为够便宜；但等第三方实测再换。"
+   }
+  }
+ ]
+}

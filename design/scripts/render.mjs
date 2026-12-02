@@ -33,10 +33,18 @@ for (const p of spec.pages) {
   if (p.template === 'x-figure' && Array.isArray(p.size)) size = p.size;
   const data = { skin: p.skin || spec.skin || 'lab', visual: p.visual, slots: p.slots || {}, size };
   if (p.photo) data.photo = pathToFileURL(path.resolve(path.dirname(specPath), p.photo)).href;
+  // 小红书正文页的可选配图："figure" 是按品牌风格画的图解（画布 936×520），"shot" 是真实截图（相对 JSON 的路径）
+  const shot = p.shot ? pathToFileURL(path.resolve(path.dirname(specPath), p.shot)).href : null;
   const page = await browser.newPage({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: spec.scale || 1 });
   await page.addInitScript(d => { window.YIWEN = d; }, data);
   await page.goto(pathToFileURL(path.join(KIT, 'templates', `${p.template}.html`)).href, { waitUntil: 'networkidle' });
   const art = p.illu || p.svg;   // x-figure 用 "svg"，封面用 "illu"，效果一样
+  // 尾页的「记住三点」和「我的判断」不能留着模板占位文字
+  if (p.template === 'xhs-end' && !p.placeholder) {
+    const sl = p.slots || {};
+    const miss = ['p1', 'p2', 'p3', 'take'].filter(k => sl[k] === undefined);
+    if (miss.length) throw new Error(`xhs-end：缺少 ${miss.join('、')}。尾页 = 记住三点（p1–p3，从事实卡里取：是什么 / 最关键的数字 / 最大的局限）+ 我的判断（take）。写法见 WRITING.md 7.5 节；某一点确实不需要就写空字符串。`);
+  }
   // 每一篇的图都必须是这一篇自己的。模板里自带的插画只是占位，不能直接发出去。
   const NEEDS_ART = { 'xhs-cover': 'illu（或 photo）', 'x-post': 'illu（或 photo）', 'x-article': 'illu', 'x-article-illu': 'illu', 'x-figure': 'svg' };
   if (NEEDS_ART[p.template] && !art && !p.photo && !p.placeholder) {
@@ -50,6 +58,16 @@ for (const p of spec.pages) {
       const defs = el.querySelector('defs'); el.innerHTML = (defs ? defs.outerHTML : '') + src; return 1;
     }, art);
     if (!n) throw new Error(`${p.template} 没有可替换的插图（svg.illu）`);
+  }
+  if (p.figure || shot) {
+    const ok = await page.evaluate(({ fig, shot }) => {
+      const wrap = document.querySelector('.figwrap'); if (!wrap) return 0;
+      if (fig) { const el = wrap.querySelector('svg.bfig'); const defs = el.querySelector('defs'); el.innerHTML = (defs ? defs.outerHTML : '') + fig; document.body.dataset.fig = 'svg'; }
+      else { wrap.querySelector('[data-slot-img="shot"]').src = shot; document.body.dataset.fig = 'shot'; }
+      return 1;
+    }, { fig: p.figure || null, shot });
+    if (!ok) throw new Error(`${p.template} 没有配图区（只有 xhs-body 支持 figure / shot）`);
+    if (shot) await page.waitForFunction(() => { const i = document.querySelector('[data-slot-img="shot"]'); return i && i.complete; });
   }
   await page.evaluate(() => document.fonts.ready);
   const file = path.join(outDir, p.out || `${String(i).padStart(2, '0')}-${p.template}.png`);
