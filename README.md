@@ -1,0 +1,74 @@
+# 易闻 · Yiwen
+
+易闻的账号视觉与文案规范，供 AI 照着做图、写文案。
+
+账号矩阵：X「易闻 Sherwood」（@SheeranWong），以及小红书「易闻 · AI-Lab」「易闻 · 人像摄影」「易闻 Sherwood」。
+
+> **For the light we haven't seen yet.**
+> 往后，还有没见过的天亮。
+
+---
+
+## 给 AI 的阅读顺序
+
+**无论你是 ChatGPT、Gemini、Claude 还是其他 agent，开工前按顺序读完：**
+
+1. **要写文案** → [`skills/yiwen-copywriting/SKILL.md`](skills/yiwen-copywriting/SKILL.md)，再读完整规范 [`design/WRITING.md`](design/WRITING.md)。
+2. **要做图** → [`skills/yiwen-visuals/SKILL.md`](skills/yiwen-visuals/SKILL.md)，再读设计哲学 [`design/PHILOSOPHY.md`](design/PHILOSOPHY.md) 和做法 [`design/README.md`](design/README.md)。
+3. 两件事都要做，就先写文案，再做图。
+
+**最重要的一句话：写文案和做设计是两码事。**
+- 画面可以克制、留白，可以有手作感和胶片感。
+- 文字必须是干货：每页第一句是事实，专业词当场解释，数字有参照，「我的判断」要有立场、理由和边界。
+- 不要把设计哲学里的任何审美语言带进文案。
+
+---
+
+## 目录
+
+```
+skills/
+├── yiwen-copywriting/SKILL.md   素材 → 分页干货文案
+└── yiwen-visuals/SKILL.md       分页文案 → 品牌风格的图
+design/
+├── PHILOSOPHY.md     设计哲学：每个视觉决定背后的"为什么"
+├── WRITING.md        文案撰写：只写干货（附 CellGemma 改写前后对照）
+├── README.md         怎么做：配色、字体、墨线、颗粒、版式、模板 slot、出图流程
+├── tokens.json       颜色、字体、尺寸、滤镜参数（唯一数据源）
+├── templates/        9 个纯 HTML 模板（小红书封面 / 文字封面 / 正文 / 尾页，X Article / 配图 / 横幅，头像，主页背景）
+├── scripts/render.mjs  文案 JSON → PNG（Playwright）
+├── assets/           标志 SVG、X 头像
+├── examples/         文案 JSON 示例（cellgemma.json 是标准写法）
+└── previews/         每个模板的渲染样张
+```
+
+---
+
+## 怎么用
+
+- **ChatGPT / Gemini 网页版：** 把对应的 `SKILL.md`、`design/WRITING.md`（写文案）或 `design/PHILOSOPHY.md`（做图）贴给它，或者把这个仓库的链接发给它。然后说：「按易闻的规范，把下面的素材写成小红书图文」。
+- **Claude Code / Codex / Gemini CLI 等能读仓库的 agent：**
+  - 克隆本仓库，它会先读 [`AGENTS.md`](AGENTS.md)。
+  - Claude Code 也可以把 `skills/` 下的两个文件夹复制到 `.claude/skills/`，直接当 skill 用。
+- **出图：**
+  ```bash
+  npm i playwright && npx playwright install chromium
+  node design/scripts/render.mjs design/examples/cellgemma.json out/
+  ```
+
+---
+
+## 不要做的事
+
+**画面：**
+- 硬科幻、黑色冷色调；渐变、发光、3D。
+- 机器人、发光的大脑、电路板。
+- 人形剪影（X 头像除外）。
+- 重颗粒。
+- 森系配色、教室、黑板。
+
+**文字：**
+- 「慢」「慢生活」「slowly」。
+- 震惊、炸裂、颠覆、封神；emoji；连用感叹号。
+- 「入口」「方向感」「赋能」这类空词。
+- 比喻代替信息；同一个意思反复说。
