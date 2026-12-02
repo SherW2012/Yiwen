@@ -7,6 +7,20 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 这份 skill 只管画面。文字另有规矩，见 `skills/yiwen-copywriting/SKILL.md`。写文案和做设计是两码事：画面可以克制，文字必须是干货。如果拿到的还是原始素材，先按 yiwen-copywriting 整理成分页文案，再出图。
 
+## ⚠ 先记住：统一的是风格，不是图
+
+每个主题的图都不一样。
+
+- **每篇都一样的：** 标志、账号色、字体、手作方法（平涂、墨线、错位、颗粒）、版式节奏、行文风格、slogan、尾页引导语和尾页日落。
+- **每篇都要重新画的：** 封面插画、正文图解，以及图里画的东西和用的结构。
+- **CellGemma 画了一个细胞，是因为那篇讲细胞。** 下一篇讲 Agent、芯片、某个 App，就要从那篇的核心事实里找能画的东西，简化成几何形，再用这套风格画出来。
+- **切忌：**
+  - 照搬模板自带的插画（行星和轨道只是占位）；
+  - 照搬示例里的细胞；
+  - 每篇都画同一个太阳；
+  - 两篇共用一张图。
+- **渲染脚本会拦：** 封面（xhs-cover、x-post、x-article、x-article-illu）和正文图解（x-figure）如果没有传入这一篇自己的 `illu` / `svg`（或照片），会直接报错。`"placeholder": true` 只用于看模板样张，正式出图不要写。
+
 ## 0. 资料在哪（都在本仓库）
 
 | 文件 | 用途 |
@@ -16,7 +30,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 | `design/tokens.json` | 精确数值。颜色、字体、尺寸只从这里取。 |
 | `design/templates/*.html` | 9 个模板 |
 | `design/scripts/render.mjs` | 渲染脚本 |
-| `design/examples/cellgemma.json` | 标准示例 |
+| `design/examples/cellgemma.json` | 示例：只示范写法和画法，画面和句子都不要照搬 |
 | `design/previews/` | 样张 |
 
 ## 1. 设计哲学（只用于画面）
@@ -55,7 +69,8 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 | 小红书封面：纯观点 | `xhs-text` | 1080×1440 |
 | 人像号封面 | `xhs-cover`，配用户自己拍的照片（`photo`） | 1080×1440 |
 | 正文页 / 尾页 | `xhs-body` / `xhs-end` | 1080×1440 |
-| X Article 封面 / X 单图 | `x-article` / `x-post` | 1500×600 / 1600×900 |
+| X 单图 | `x-post` | 1600×900 |
+| X Article 封面 + 正文图解 | 见 3.5 | 1500×600 / 默认 1600×900 |
 
 各模板的 slot：
 
@@ -63,7 +78,6 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 - **xhs-text**：`no` `tag` `label` `title` `accent` `english` `page`
 - **xhs-body**：`no` `page` `section` `heading` `body` `key1`–`key4` `key1-label`–`key4-label` `quote`
 - **xhs-end**：`no` `page` `take` `cta` `date`
-- **x-article**：`no` `meta` `title` `date`
 - **x-post**：`no` `tag` `title` `lede` `date`；照片用 `photo`
 
 填写约定：
@@ -72,6 +86,46 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 - 日期戳的格式是 `'YY MM DD`。
 - 页码写成 `01 / 07`。
 - `quote` 和要点行留空（`""`）时，整块会自动隐藏。
+
+## 3.5 X Article：封面 + 正文图解
+
+**X Article 和小红书是两种逻辑。**
+- 小红书：图就是内容，所以图上自带小标题和文字。
+- X Article：文字是主角，小标题、结论、来源都在正文里。图只把正文讲的某件事的**结构**画出来，帮读者看懂，不重复正文。
+
+**封面（1500×600）**
+- `x-article-illu`：插画封面，用于新闻、模型、工具类。可以加一张纸标签；`title` 留空时标签自动隐藏，封面只剩画。
+- `x-article`：文字封面，带日落，用于观点、长评。
+- 重要内容只放在中间 1040×600 的安全区，因为封面可能被裁成 16:9。
+
+**正文图解（`x-figure`）：不套模板，按画法来画**
+
+`x-figure` 是一块空白画布，提供这些品牌底子：
+- 纸色底和颗粒；
+- 滤镜：`url(#paper-fg)` 用于色块，`url(#ink-fg)` 用于墨线；
+- 手绘箭头：`marker-end="url(#arrow)"`；
+- 常用 class：`.blk` 纸块、`.acc` 账号色、`.ink` 墨线、`.dash` 虚线、`.lbl` 宋体标签、`.lbl-en` 英文斜体、`.txt` 黑体、`.note` 等宽标注。
+
+画什么、怎么摆，由内容决定。默认尺寸 1600×900，可以用 `"size": [宽, 高]` 改。在页面 JSON 里用 `"svg": "<元素>"` 写图。
+
+- **图里不画：** 小标题、结论句、整段文字、来源、署名、FIG 编号。
+- **图里可以有：** 节点短标签（≤ 8 字）、箭头旁的动作或数字、一个关键数字。
+- **视觉语法：**
+  - 纸块（平涂 + 错开 14px 的墨线框）= 一个东西或一个步骤；
+  - 圆 = 主体；
+  - 只有轮廓的墨线圈 = 次要角色；
+  - 起伏的墨线箭头 = 流动或作用；
+  - 虚线 = 没发生的、失败的；
+  - 账号色块 = 全图最重要的一处，只用一次。
+- **常见结构**（按内容挑选或组合）：流程、汇合、对比（中间一根手绘竖线）、前后变化、包含／层级、规模（面积比）、循环、时间线。
+- **构图：**
+  - 元素 ≤ 7，留白 ≥ 40%；
+  - 具体的东西都画成最简单的几何形，不画机器人、大脑、人形；
+  - 标签要大（节点 44px，标注 ≥ 26px），字越少越好；
+  - 一篇 2–4 张，只在读者可能看不懂结构的地方配图；
+  - 图里的事实必须和正文一致。
+
+示例在 `design/examples/cellgemma-x-article.json`，共 3 张：汇合 + 流程、面积比、前后变化。完整画法见 `design/README.md` 7.3 节。
 
 ## 4. 每篇封面画一张新插图
 
@@ -100,13 +154,14 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 1. 读 `design/PHILOSOPHY.md` 和 `design/README.md`。
 2. 确认文案已经按 yiwen-copywriting 写好：事实核对过，每页只回答一个问题，每页第一句是事实。
 3. 安装 Playwright：`npm i playwright && npx playwright install chromium`。
-4. 写文案 JSON，然后运行 `node design/scripts/render.mjs 文案.json out/`。要高清就设 `"scale": 2`。
+4. 为这一篇画新的封面插画和图解，写进文案 JSON，然后运行 `node design/scripts/render.mjs 文案.json out/`。要高清就设 `"scale": 2`。
 5. **逐张打开 PNG 检查：**
    - 标题没有折成三行；
    - 只有一个强调色；
    - 没有渐变、发光、纯黑；
    - 颗粒几乎看不见；
    - 页码连续；
+   - 这张图是这一篇独有的，不是模板占位，也不是上一篇的图；
    - 不像 AI 生成的：太光滑、太对称、太完美，就加上手的痕迹。
 6. 交付 PNG，说明用了哪个皮肤、改了哪些文案。
 

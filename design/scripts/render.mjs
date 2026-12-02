@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 易闻 · 模板渲染脚本：把一份文案 JSON 渲染成 PNG。
 // 依赖：Node 18+、playwright（npm i playwright && npx playwright install chromium）
-// 用法：node scripts/render.mjs examples/gpt6-astra.json [输出目录]
+// 用法：node scripts/render.mjs examples/cellgemma.json [输出目录]
 // JSON 结构见 README「给 agent 的出图流程」。
 
 import { chromium } from 'playwright';
@@ -14,6 +14,8 @@ const SIZES = {
   'xhs-cover': [1080, 1440], 'xhs-text': [1080, 1440], 'xhs-body': [1080, 1440], 'xhs-end': [1080, 1440],
   'x-article': [1500, 600], 'x-post': [1600, 900],
   'avatar': [400, 400], 'x-banner': [1500, 500], 'xhs-bg': [1500, 1200],
+  'x-article-illu': [1500, 600],
+  'x-figure': [1600, 900],   // X Article 正文图解：默认 16:9，页面里写 "size": [宽, 高] 可改
 };
 
 const specPath = process.argv[2];
@@ -26,19 +28,27 @@ const browser = await chromium.launch();
 let i = 0;
 for (const p of spec.pages) {
   i += 1;
-  const size = SIZES[p.template];
+  let size = SIZES[p.template];
   if (!size) throw new Error(`未知模板：${p.template}`);
-  const data = { skin: p.skin || spec.skin || 'lab', visual: p.visual, slots: p.slots || {} };
+  if (p.template === 'x-figure' && Array.isArray(p.size)) size = p.size;
+  const data = { skin: p.skin || spec.skin || 'lab', visual: p.visual, slots: p.slots || {}, size };
   if (p.photo) data.photo = pathToFileURL(path.resolve(path.dirname(specPath), p.photo)).href;
   const page = await browser.newPage({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: spec.scale || 1 });
   await page.addInitScript(d => { window.YIWEN = d; }, data);
   await page.goto(pathToFileURL(path.join(KIT, 'templates', `${p.template}.html`)).href, { waitUntil: 'networkidle' });
-  if (p.illu) {
+  const art = p.illu || p.svg;   // x-figure 用 "svg"，封面用 "illu"，效果一样
+  // 每一篇的图都必须是这一篇自己的。模板里自带的插画只是占位，不能直接发出去。
+  const NEEDS_ART = { 'xhs-cover': 'illu（或 photo）', 'x-post': 'illu（或 photo）', 'x-article': 'illu', 'x-article-illu': 'illu', 'x-figure': 'svg' };
+  if (NEEDS_ART[p.template] && !art && !p.photo && !p.placeholder) {
+    throw new Error(`${p.template}：没有传 ${NEEDS_ART[p.template]}。每个主题的图都不一样，模板自带的图只是占位，不能用来发布。` +
+      `请按这篇的内容画一张新的；只是看模板样张时，才可以在这一页写 "placeholder": true。`);
+  }
+  if (art) {
     // 自定义插图：只替换 <svg class="illu"> 里 <defs> 之后的内容，保留墨线/纸形滤镜（id 见模板）。
     const n = await page.evaluate(src => {
       const el = document.querySelector('svg.illu'); if (!el) return 0;
       const defs = el.querySelector('defs'); el.innerHTML = (defs ? defs.outerHTML : '') + src; return 1;
-    }, p.illu);
+    }, art);
     if (!n) throw new Error(`${p.template} 没有可替换的插图（svg.illu）`);
   }
   await page.evaluate(() => document.fonts.ready);

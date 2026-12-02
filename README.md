@@ -17,7 +17,12 @@
 2. **要做图** → [`skills/yiwen-visuals/SKILL.md`](skills/yiwen-visuals/SKILL.md)，再读设计哲学 [`design/PHILOSOPHY.md`](design/PHILOSOPHY.md) 和做法 [`design/README.md`](design/README.md)。
 3. 两件事都要做，就先写文案，再做图。
 
-**最重要的一句话：写文案和做设计是两码事。**
+**统一的是风格，不是图和字。**
+- 每篇都一样的：标志、艺术风格、行文风格。
+- 每个主题都要重新画、重新写的：封面插画、正文图解、标题和正文。
+- 切忌两篇用同一张图、同一段话。
+
+**另一句同样重要：写文案和做设计是两码事。**
 - 画面可以克制、留白，可以有手作感和胶片感。
 - 文字必须是干货：每页第一句是事实，专业词当场解释，数字有参照，「我的判断」要有立场、理由和边界。
 - 不要把设计哲学里的任何审美语言带进文案。
@@ -35,10 +40,11 @@ design/
 ├── WRITING.md        文案撰写：只写干货（附 CellGemma 改写前后对照）
 ├── README.md         怎么做：配色、字体、墨线、颗粒、版式、模板 slot、出图流程
 ├── tokens.json       颜色、字体、尺寸、滤镜参数（唯一数据源）
-├── templates/        9 个纯 HTML 模板（小红书封面 / 文字封面 / 正文 / 尾页，X Article / 配图 / 横幅，头像，主页背景）
+├── templates/        11 个纯 HTML 模板：小红书（封面 / 文字封面 / 正文 / 尾页）、X（单图 / 横幅）、
+│                     X Article（插画封面 / 文字封面 / 正文图解空白画布）、头像、主页背景
 ├── scripts/render.mjs  文案 JSON → PNG（Playwright）
 ├── assets/           标志 SVG、X 头像
-├── examples/         文案 JSON 示例（cellgemma.json 是标准写法）
+├── examples/         示例：cellgemma.json（小红书）、cellgemma-x-article.json（X Article），只示范写法，不要照搬画面和句子
 └── previews/         每个模板的渲染样张
 ```
 
@@ -54,6 +60,7 @@ design/
   ```bash
   npm i playwright && npx playwright install chromium
   node design/scripts/render.mjs design/examples/cellgemma.json out/
+  # 封面和正文图解必须传入这一篇自己的 illu / svg，否则会报错
   ```
 
 ---
@@ -64,6 +71,7 @@ design/
 - 硬科幻、黑色冷色调；渐变、发光、3D。
 - 机器人、发光的大脑、电路板。
 - 人形剪影（X 头像除外）。
+- 两篇用同一张图；照搬模板自带的占位插画或示例里的画面。
 - 重颗粒。
 - 森系配色、教室、黑板。
 
@@ -72,3 +80,4 @@ design/
 - 震惊、炸裂、颠覆、封神；emoji；连用感叹号。
 - 「入口」「方向感」「赋能」这类空词。
 - 比喻代替信息；同一个意思反复说。
+- 照抄示例里的句子；篇篇同一种开头、同一句金句。

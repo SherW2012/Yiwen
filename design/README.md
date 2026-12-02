@@ -296,10 +296,86 @@ slogan 讲"我们为什么出发"：对未来有希望。初衷讲"我们为谁�
 
 | 模板 | 尺寸 | 结构 | slots |
 |---|---|---|---|
-| `x-article` Article 封面 | 1500 × 600（5:2） | 左上文字块（等宽信息 → 标题 → 下划线 → 英文 slogan），右侧太阳与倒影 | `no` `meta` `title` `date` |
 | `x-post` 配图 | 1600 × 900（16:9） | 左 680 图区 + 右文字列（信息条 → 标题 → 引子 → slogan → 标志 + 易闻 Sherwood + @SheeranWong） | `meta` `no` `tag` `title` `lede` `date`；图片用 `photo` |
 
-### 7.3 品牌资产（不常改）
+X Article 的封面和正文配图是一整套，见下一节 7.3。
+
+### 7.3 X Article：封面 + 正文图解
+
+**X Article 和小红书是两种逻辑。**
+- 小红书：图就是内容，读者主要看图，所以每张图自带小标题和文字。
+- X Article：文字是主角，小标题、结论、来源都已经在正文里。图只做一件事：把正文讲的某件事的**结构**画出来，比如它由什么组成、怎么流动、谁和谁比、前后变了什么，让读者一眼看懂。图是辅助，不重复正文。
+
+**封面（1500 × 600）**
+
+| 模板 | 用在 | slots |
+|---|---|---|
+| `x-article-illu` 插画封面 | 新闻、模型、工具。整幅平涂插画，左侧可贴一张纸标签（纸色色块加错开的墨线框） | `no` `meta` `title` `date`；`illu` 换插画（画布 1500 × 600，滤镜 `paper-xi` / `ink-xi`，主体放在 x 900–1280） |
+| `x-article` 文字封面 | 观点、长评、随笔。左边标题，右边日落 | `no` `meta` `title` `date` |
+
+- **重要内容放在安全区。** 不同来源对 Article 封面尺寸说法不一（5:2 或 16:9），X 也可能裁切，所以标题这类重要内容只放在中间 1040 × 600 的范围里。
+- **封面上的字可以不写。** X 会在封面下方显示文章标题；`x-article-illu` 的 `title` 留空时，纸标签会自动隐藏，封面只剩画。
+
+**正文图解：不套模板，按一套画法来画**
+
+`x-figure` 是一块空白画布。它只提供品牌底子：
+- 纸色底、颗粒；
+- 墨线滤镜 `url(#ink-fg)`、纸形滤镜 `url(#paper-fg)`；
+- 手绘箭头 `marker-end="url(#arrow)"`（账号色版本是 `url(#arrow-acc)`）；
+- 几个常用 class。
+
+画什么、怎么摆，由内容决定。默认尺寸 1600 × 900；在页面里写 `"size": [宽, 高]` 可以改成 2:1、4:3 或方形。
+
+**图里不画：** 小标题、结论句、整段文字、来源、署名、FIG 编号。这些都在正文里。
+**图里可以有：** 节点上的短标签（≤ 8 个字）、箭头旁的动作或数字、一个关键数字。
+
+**画法（视觉语法）**
+
+| 元素 | 怎么画 | 表示什么 |
+|---|---|---|
+| 纸块 | 平涂色块 `.blk`，叠一个向右上错开约 14px 的墨线框 `.ink` | 一个东西、一个步骤 |
+| 圆 | 平涂圆，叠一个错开的墨线圆 | 主体：模型、细胞、产品 |
+| 墨线圈 | 只画轮廓，不填色 | 次要角色 |
+| 墨线箭头 | 微微起伏的贝塞尔曲线 + 手绘箭头 | 流动、因果、作用 |
+| 虚线 `.dash` | 点状虚线 | 没发生的、失败的、可能的 |
+| 账号色块 `.acc` | 平涂账号色，不加墨线框 | 全图最重要的一处：结果、本文主角。**只用一次** |
+| 标签 | `.lbl` 宋体 44px；`.lbl-en` 英文斜体；`.txt` 黑体 36px；`.note` 等宽 26px | 名字、数字、动作 |
+
+```html
+<!-- 纸块 + 错位墨线框 -->
+<g filter="url(#paper-fg)"><rect class="blk" x="110" y="200" width="340" height="170"/></g>
+<rect class="ink" x="124" y="188" width="340" height="170" filter="url(#ink-fg)"/>
+<text class="lbl" x="280" y="300" text-anchor="middle">细胞状态</text>
+<!-- 手绘箭头 -->
+<path class="ink" d="M 486 284 C 560 290, 610 350, 650 400" marker-end="url(#arrow)" filter="url(#ink-fg)"/>
+<!-- 全图唯一的账号色 -->
+<g filter="url(#paper-fg)"><rect class="acc" x="1110" y="610" width="390" height="150"/></g>
+<text class="lbl on-acc" x="1305" y="700" text-anchor="middle">去做实验</text>
+```
+
+**常见结构**（不是模板，按内容挑选或组合）：
+- 流程：从左到右；
+- 汇合：几个输入指向一个主体；
+- 对比：左右两栏，中间一根手绘竖线；
+- 前后变化：同一个东西画两次；
+- 包含／层级：大纸块里套小纸块；
+- 规模：用面积比表示大小；
+- 循环：环形箭头；
+- 时间线：一根墨线加刻度。
+
+**构图规则**
+
+1. **一张图只画一件事的结构**，元素不超过 7 个。
+2. **留白 ≥ 40%**，主体不必居中。
+3. **账号色全图只用一处。**
+4. **具体的东西都画成最简单的几何形**：细胞是圆，模型是圆，数据是纸块。仍然不画机器人、大脑、电路和人形，也不用渐变、发光和 3D。
+5. **字要少，也要大。** 在 1600 宽的画布上，节点标签 44px，标注不小于 26px。配图在手机上会缩到约 1/4。
+6. **先写文章，再决定哪里需要图。** 只在读者读到可能看不懂结构的地方配图，一篇通常 2–4 张。
+7. **图里的事实必须和正文一致。**
+
+示例：`examples/cellgemma-x-article.json`，共 3 张图解：①CellGemma 做什么（汇合 + 流程）②体量（面积比）③CAR T 为什么认不出、用药后为什么能认出（前后变化）。
+
+### 7.4 品牌资产（不常改）
 
 | 模板 | 尺寸 | 说明 |
 |---|---|---|
@@ -311,7 +387,12 @@ slogan 讲"我们为什么出发"：对未来有希望。初衷讲"我们为谁�
 
 ## 8. 插图规则：怎么画一张新的
 
-每篇封面的插图最好都不一样，但要用同一套"零件"拼：
+**每个主题的图都不一样。** 统一的是标志、风格和零件，不是图本身（见 PHILOSOPHY.md 1.5 节）。
+
+- 模板自带的插画只是占位：封面和正文图解没有传入这一篇自己的 `illu` / `svg`（或照片）时，渲染脚本会报错，不出图。
+- 不要照搬示例里的画面：CellGemma 画细胞，是因为那篇讲的是细胞。
+
+每张图都用同一套"零件"拼出来：
 
 | 零件 | 做法 |
 |---|---|
@@ -407,14 +488,15 @@ npm i playwright && npx playwright install chromium
 ```
 
 - 每页可以单独写 `skin`，覆盖顶层设置。
-- 每篇封面都应该换一张新插图：写 `"illu": "<svg 内部元素>"`，只替换插图、保留滤镜。xhs-cover 的画布是 936×600，滤镜 `url(#paper-cv)`（色块）和 `url(#ink-cv)`（墨线）；x-post 的画布是 680×772，滤镜 `paper-xp` / `ink-xp`。颜色只用 `var(--ill-bg)` `var(--ill-disc)` `var(--ill-line)` `var(--ill-dot)` `var(--ill-ground)`，第一层先铺 `<rect width="936" height="600" style="fill:var(--ill-bg)"/>`。零件和构图规则见第 8 节。
+- 每篇封面**必须**换一张这一篇自己的插图（不传会报错）：写 `"illu": "<svg 内部元素>"`，只替换插图、保留滤镜。x-article 文字封面的日落也可以用 `illu` 换掉，画布 1500×600，滤镜 `paper-xa` / `ink-xa`。xhs-cover 的画布是 936×600，滤镜 `url(#paper-cv)`（色块）和 `url(#ink-cv)`（墨线）；x-post 的画布是 680×772，滤镜 `paper-xp` / `ink-xp`。颜色只用 `var(--ill-bg)` `var(--ill-disc)` `var(--ill-line)` `var(--ill-dot)` `var(--ill-ground)`，第一层先铺 `<rect width="936" height="600" style="fill:var(--ill-bg)"/>`。零件和构图规则见第 8 节。
 - 用照片时写 `"photo": "相对 JSON 文件的图片路径"`，模板会自动切到照片模式。
-- 完整例子见 `examples/gpt6-astra.json`。
+- 完整例子见 `examples/cellgemma.json`（小红书）和 `examples/cellgemma-x-article.json`（X Article）。示例只示范写法，画面和句子不要照搬。
+- 只看模板样张时，可以在那一页写 `"placeholder": true`；正式出图不要写。
 
 ### 10.3 出图
 
 ```bash
-node scripts/render.mjs examples/gpt6-astra.json out/
+node scripts/render.mjs examples/cellgemma.json out/
 ```
 
 输出原尺寸 PNG。需要高清时把 `"scale"` 设成 `2`。
@@ -442,7 +524,8 @@ node scripts/render.mjs examples/gpt6-astra.json out/
 | X 横幅 | 1500 × 500（3:1） | 左下头像遮挡；上下各约 60px 可能被裁 |
 | X 头像 | 400 × 400 | 真人插画像，陶土墙 + 窗光 + 墨色夹克：`assets/avatar/x-avatar.png` |
 | 小红书头像 | 400 × 400 | 用标志头像（`avatar` 模板），会被裁成圆 |
-| X Article 封面 | 1500 × 600（5:2） | 以 X 编辑器里的实际裁切为准 |
+| X Article 封面 | 1500 × 600（5:2） | 重要内容放中间 1040 × 600 的安全区，以 X 编辑器里的实际裁切为准 |
+| X Article 正文图解 | 默认 1600 × 900，可改 | 手机上会缩到约 1/4：标签 ≥ 26px，字越少越好 |
 | X 单图 | 1600 × 900（16:9） | |
 
 ---
@@ -460,7 +543,9 @@ yiwen-design-kit/
 │   ├── xhs-text.html      小红书文字封面
 │   ├── xhs-body.html      小红书正文页
 │   ├── xhs-end.html       小红书尾页
-│   ├── x-article.html     X Article 封面
+│   ├── x-article.html     X Article 文字封面
+│   ├── x-article-illu.html X Article 插画封面
+│   ├── x-figure.html      X Article 正文图解：空白画布（滤镜、手绘箭头、常用 class）
 │   ├── x-post.html        X 配图
 │   ├── avatar.html        头像
 │   ├── x-banner.html      X 横幅
@@ -472,7 +557,7 @@ yiwen-design-kit/
 ├── scripts/render.mjs     文案 JSON → PNG
 ├── examples/
 │   ├── cellgemma.json     文案改写示例（对照 WRITING.md 第 9 节）
-│   └── gpt6-astra.json
+│   └── cellgemma-x-article.json  X Article 封面 + 3 张图解示例
 └── previews/              每个模板的渲染样张
 ```
 
