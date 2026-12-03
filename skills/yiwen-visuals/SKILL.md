@@ -165,6 +165,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 1. 读 `design/PHILOSOPHY.md` 和 `design/README.md`。
 2. 确认文案已经按 yiwen-copywriting 写好：事实核对过，每页只回答一个问题，每页第一句是事实。
+   **小红书还要确认已经过审**：JSON 里有 `"wordcheck": "passed"`（用户确认零克查词清零后才会写上）。没有这一项，渲染脚本不出正式图，只能加 `--draft` 出带水印的草稿给用户看。X 不需要这一步。
 3. 安装 Playwright：`npm i playwright && npx playwright install chromium`。
 4. 为这一篇画新的封面插画和图解，写进文案 JSON，然后运行 `node design/scripts/render.mjs 文案.json out/`。要高清就设 `"scale": 2`。
 5. **逐张打开 PNG 检查：**

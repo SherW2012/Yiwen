@@ -22,6 +22,8 @@
 - 每个主题都要重新画、重新写的：封面插画、正文图解、标题和正文。
 - 切忌两篇用同一张图、同一段话。
 
+**小红书要先过审再出图。** 小红书会审核图上的字和笔记正文，所以写完先跑违禁词预筛，再用零克查词核对，用户确认后才出正式图（见 [`design/XHS-REVIEW.md`](design/XHS-REVIEW.md)）。X 不需要这一步。
+
 **另一句同样重要：写文案和做设计是两码事。**
 - 画面可以克制、留白，可以有手作感和胶片感。
 - 文字必须是干货：每页第一句是事实，专业词当场解释，数字有参照，「我的判断」要有立场、理由和边界。
@@ -37,12 +39,15 @@ skills/
 └── yiwen-visuals/SKILL.md       分页文案 → 品牌风格的图
 design/
 ├── PHILOSOPHY.md     设计哲学：每个视觉决定背后的"为什么"
-├── WRITING.md        文案撰写：只写干货（附 CellGemma 改写前后对照）
+├── WRITING.md        文案撰写：只写干货（附 CellGemma 改写前后对照、小红书短文案）
+├── XHS-REVIEW.md     小红书审核：违禁词表、零克查词、两步出图（只用于小红书）
+├── xhs-words.json    小红书本地违禁词表
 ├── README.md         怎么做：配色、字体、墨线、颗粒、版式、模板 slot、出图流程
 ├── tokens.json       颜色、字体、尺寸、滤镜参数（唯一数据源）
 ├── templates/        11 个纯 HTML 模板：小红书（封面 / 文字封面 / 正文 / 尾页）、X（单图 / 横幅）、
 │                     X Article（插画封面 / 文字封面 / 正文图解空白画布）、头像、主页背景
-├── scripts/render.mjs  文案 JSON → PNG（Playwright）
+├── scripts/render.mjs  文案 JSON → PNG（Playwright；小红书需先过审，或用 --draft 出草稿）
+├── scripts/check-xhs.mjs  小红书违禁词预筛；--export 导出待查文字
 ├── assets/           标志 SVG、X 头像
 ├── examples/         示例：cellgemma.json（小红书）、cellgemma-x-article.json（X Article），只示范写法，不要照搬画面和句子
 └── previews/         每个模板的渲染样张

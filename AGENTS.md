@@ -9,6 +9,12 @@
 3. 核对事实（看官方来源），先写事实卡，再拆页。
 4. 交付前，逐条回答 `design/WRITING.md` 第 8 节的自检问题。
 
+## 小红书：先过审，再出图（X 不需要）
+
+1. 写完图上文字和短文案（`note`），运行 `node design/scripts/check-xhs.mjs 文案.json`，必须改的词清零。
+2. 用 `--export` 导出待查文字，交给用户到零克查词（lingkechaci.com）检测；能操作浏览器的 agent，可以在用户登录后自己去查。
+3. 过审标准：违禁词为 0、敏感词不超过 5 个。用户确认后，才在 JSON 里写 `"wordcheck": "passed"`，然后出图。规则见 `design/XHS-REVIEW.md`。
+
 ## 做图
 
 1. 读 `skills/yiwen-visuals/SKILL.md`。

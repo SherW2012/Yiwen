@@ -512,6 +512,15 @@ npm i playwright && npx playwright install chromium
 - 完整例子见 `examples/cellgemma.json`（小红书）和 `examples/cellgemma-x-article.json`（X Article）。示例只示范写法，画面和句子不要照搬。
 - 只看模板样张时，可以在那一页写 `"placeholder": true`；正式出图不要写。
 
+### 10.2.5 小红书：先过审，再出图
+
+小红书会审核图片里的字，所以小红书要分两步出图（X 不需要）：
+1. 写完文案（图上文字 + `note` 短文案）后，运行 `node scripts/check-xhs.mjs 文案.json`，必须改的词清零。
+2. 运行 `node scripts/check-xhs.mjs 文案.json --export`，把导出的文字交给用户，到零克查词（lingkechaci.com，小红书词库）检测。能操作浏览器的 agent，可以在用户登录后自己去查。
+3. 过审标准是违禁词为 0、敏感词不超过 5 个。用户确认后，在 JSON 里写 `"wordcheck": "passed"`，再出正式图。在这之前，只能用 `--draft` 出带水印的草稿。
+
+完整规则、词表和替换方法见 `XHS-REVIEW.md`。
+
 ### 10.3 出图
 
 ```bash
@@ -555,6 +564,8 @@ node scripts/render.mjs examples/cellgemma.json out/
 yiwen-design-kit/
 ├── PHILOSOPHY.md          设计哲学（最重要，先读）
 ├── WRITING.md             文案撰写：只写干货（写文案前读）
+├── XHS-REVIEW.md          小红书审核：违禁词、零克查词、两步出图（只用于小红书）
+├── xhs-words.json         小红书本地违禁词表
 ├── README.md              本文档：怎么做
 ├── tokens.json            颜色、字体、尺寸、滤镜参数（唯一数据源）
 ├── templates/
@@ -573,11 +584,12 @@ yiwen-design-kit/
 │   ├── mark-lab.svg / mark-frames.svg / mark-diary.svg
 │   ├── mark-*-noground.svg
 │   └── avatar/x-avatar.png   X 头像（真人插画像，品牌配色）
-├── scripts/render.mjs     文案 JSON → PNG
+├── scripts/render.mjs     文案 JSON → PNG（小红书需要先过审，或用 --draft 出草稿）
+├── scripts/check-xhs.mjs  小红书违禁词预筛；--export 导出待查文字
 ├── examples/
-│   ├── cellgemma.json     文案改写示例（对照 WRITING.md 第 9 节）
+│   ├── cellgemma.json     文案改写示例（对照 WRITING.md 第 9 节）。只示范写法，没做小红书违禁词处理
 │   ├── cellgemma-x-article.json  X Article 封面 + 3 张图解示例
-│   ├── ergo.json          小红书示例：正文页配图（图解 + 重画的指标图）、新版尾页
+│   ├── ergo.json          小红书完整示例：已过本地预筛、带短文案 note，正文页配图、新版尾页
 │   └── ergo-x-article.json  X Article 示例：和 CellGemma 完全不同的画面
 └── previews/              每个模板的渲染样张
 ```
