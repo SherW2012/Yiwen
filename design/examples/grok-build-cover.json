@@ -1,0 +1,26 @@
+{
+ "skin": "lab",
+ "pages": [
+  {
+   "template": "xhs-cover",
+   "visual": "pair",
+   "out": "01-cover.png",
+   "slots": {
+    "no": "OPENAI · GROK BUILD",
+    "tag": "NEWS",
+    "date": "'26 12 03",
+    "caption": "12 月 2 日：OpenAI 撤回断供决定",
+    "pair-left": "OpenAI",
+    "pair-left-note": "GPT-6 · Astra",
+    "pair-right": "Grok Build",
+    "pair-right-note": "ex-Cursor · SpaceX",
+    "pair-verb-old": "cut off",
+    "pair-verb": "supply resumed",
+    "title": "OpenAI 撤回断供，<br>Grok Build 继续用 GPT-6",
+    "lede": "8 月 SpaceX 买下 Cursor 后，OpenAI 曾要停供。<br>现在签了新协议，只是用法限制更严了。",
+    "page": "01 / 07"
+   }
+  }
+ ],
+ "_说明": "对阵封面示例：只演示封面。有官方 logo 或人物官方照片时，加 \"images\": {\"left\": \"…\", \"right\": \"…\"}，原样嵌入卡片。"
+}

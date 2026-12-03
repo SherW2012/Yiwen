@@ -61,8 +61,10 @@ export function check(spec) {
         warn.push({ cat, word: w, where, ctx: ctx(text, i, w.length) + (hint ? `  → ${hint}` : '') });
       }
     }
-    // 非专有名词的英文：小写开头、不在白名单里的英文单词
-    for (const m of text.matchAll(/(?<![A-Za-z])[a-z][a-z-]{2,}(?![A-Za-z])/g)) {
+    // 非专有名词的英文：小写开头、不在白名单里的英文单词。
+    // 只查中文句子里夹的英文；整段都是英文的（比如封面对阵卡片 pair-*，图区规定只用英文）不算夹杂。
+    const hasCJK = /[㐀-鿿]/.test(text);
+    if (hasCJK) for (const m of text.matchAll(/(?<![A-Za-z])[a-z][a-z-]{2,}(?![A-Za-z])/g)) {
       if (WORDS.english_allow.includes(m[0]) || allow.has(m[0])) continue;
       const before = text[m.index - 1], after = text[m.index + m[0].length];
       if (before === '/' || after === '/' || /[0-9.]/.test(after || '')) continue;   // 仓库名、文件名、版本号，比如 google/cellgemma-e4b
@@ -90,7 +92,7 @@ export function report({ block, warn, scanned }) {
     lines.push(`\n△ 需要判断：${warn.length} 处（${WORDS.warn['说明']}）`);
     for (const w of warn) lines.push(`  [${w.cat}] 「${w.word}」  ${w.where}  …${w.ctx}…`);
   }
-  lines.push('\n本地词表只是预筛，可能漏词。发布前请把图上文字和短文案粘到零克查词（lingkechaci.com，选小红书词库）检测，违禁词为 0、敏感词不超过 5 个，并经用户确认后，在文案 JSON 里写 "wordcheck": "passed"。');
+  lines.push('\n本地词表只是预筛，可能漏词。发布前用 --export 导出文字，放进零克查词（lingkechaci.com，选小红书词库）复核：违禁词为 0、敏感词不超过 5 个。命中了就改 JSON，重新出图。');
   return lines.join('\n');
 }
 

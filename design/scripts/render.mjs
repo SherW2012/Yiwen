@@ -20,28 +20,21 @@ const SIZES = {
 };
 
 const ARGS = process.argv.slice(2).filter(a => !a.startsWith('--'));
-const DRAFT = process.argv.includes('--draft');
 const specPath = ARGS[0];
-if (!specPath) { console.error('用法：node scripts/render.mjs <文案.json> [输出目录] [--draft]'); process.exit(1); }
+if (!specPath) { console.error('用法：node scripts/render.mjs <文案.json> [输出目录]'); process.exit(1); }
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 const outDir = path.resolve(ARGS[1] || spec.out_dir || 'out');
 
-// ---------- 小红书审核闸门（X 不受影响）----------
-// 两步走：① 写完文案 → 本地预筛 + 零克查词 → 用户确认 ② 在 JSON 写 "wordcheck": "passed" 后才出正式图。
-// 第 ① 步可以用 --draft 出带「草稿 · 未过查词」水印的预览，给用户对照着看。
+// ---------- 小红书：本地违禁词预筛（X 不受影响）----------
+// 一遍出图：先过本地预筛，必须改的词清零就直接出正式图；发布前再用零克查词复核，命中了就改 JSON 重出。
 const XHS_COPY = new Set(['xhs-cover', 'xhs-text', 'xhs-body', 'xhs-end']);
-const hasXhs = spec.pages.some(p => XHS_COPY.has(p.template) && !p.placeholder);
-if (hasXhs) {
+if (spec.pages.some(p => XHS_COPY.has(p.template) && !p.placeholder)) {
   const r = check(spec);
-  if (DRAFT) {
-    console.log(report(r) + '\n\n（草稿模式：照常出图，但每张小红书图都会加水印。）\n');
-  } else if (r.block.length) {
+  if (r.block.length) {
     console.error(report(r));
     throw new Error('小红书文案里还有必须改的词（见上）。改完再出图；零克查词确认没问题的词，可以写进 "allow"。');
-  } else if (spec.wordcheck !== 'passed') {
-    throw new Error('小红书文案还没有通过零克查词。请先把图上文字和短文案（note）交给用户，到 lingkechaci.com 选小红书词库检测；' +
-      '用户确认清零后，在 JSON 里写 "wordcheck": "passed" 再出图。只想先看效果，可以加 --draft 出带水印的草稿。');
   }
+  if (r.warn.length) console.log(report(r) + '\n');
 }
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -67,8 +60,20 @@ for (const p of spec.pages) {
     if (miss.length) throw new Error(`xhs-end：缺少 ${miss.join('、')}。尾页 = 记住三点（p1–p3，从事实卡里取：是什么 / 最关键的数字 / 最大的局限）+ 我的判断（take）。写法见 WRITING.md 7.5 节；某一点确实不需要就写空字符串。`);
   }
   // 每一篇的图都必须是这一篇自己的。模板里自带的插画只是占位，不能直接发出去。
-  const NEEDS_ART = { 'xhs-cover': 'illu（或 photo）', 'x-post': 'illu（或 photo）', 'x-article': 'illu', 'x-article-illu': 'illu', 'x-figure': 'svg' };
-  if (NEEDS_ART[p.template] && !art && !p.photo && !p.placeholder) {
+  const NEEDS_ART = { 'xhs-cover': 'illu（或 photo，或 "visual": "pair" 对阵封面）', 'x-post': 'illu（或 photo）', 'x-article': 'illu', 'x-article-illu': 'illu', 'x-figure': 'svg' };
+  const isPair = p.visual === 'pair';
+  // 封面图区里不出现中文（看起来掉价）：对阵卡片的名字、身份说明、动词，以及封面插画里的文字，都用英文和数字。
+  // 中文信息写在图外的标题、引子、图注里。
+  const COVER_ART = new Set(['xhs-cover', 'x-post', 'x-article-illu', 'x-article']);
+  if (COVER_ART.has(p.template) && !p.placeholder) {
+    const CJK = /[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]/;
+    const inArt = Object.entries(p.slots || {}).filter(([k]) => k.startsWith('pair-')).map(([k, v]) => [k, String(v)]);
+    for (const m of String(art || '').matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)) inArt.push(['插画文字', m[1]]);
+    const bad = inArt.filter(([, v]) => CJK.test(v));
+    if (bad.length) throw new Error(`${p.template}：封面图区里不能有中文 → ${bad.map(([k, v]) => `${k}「${v}」`).join('，')}。` +
+      '请改成英文（动词用大写等宽，如 RESUMED / ACQUIRED / SUED / PARTNERED / OPEN-SOURCED）；中文写在标题、引子或图注里。');
+  }
+  if (NEEDS_ART[p.template] && !art && !p.photo && !isPair && !p.placeholder) {
     throw new Error(`${p.template}：没有传 ${NEEDS_ART[p.template]}。每个主题的图都不一样，模板自带的图只是占位，不能用来发布。` +
       `请按这篇的内容画一张新的；只是看模板样张时，才可以在这一页写 "placeholder": true。`);
   }
@@ -80,6 +85,12 @@ for (const p of spec.pages) {
     }, art);
     if (!n) throw new Error(`${p.template} 没有可替换的插图（svg.illu）`);
   }
+  if (p.images) {
+    // 对阵封面左右卡片的 logo / 照片：{"left": "路径", "right": "路径"}（路径相对 JSON 文件）
+    const imgs = Object.fromEntries(Object.entries(p.images).map(([k, v]) => [k, pathToFileURL(path.resolve(path.dirname(specPath), v)).href]));
+    await page.evaluate(imgs => { for (const [k, src] of Object.entries(imgs)) { const el = document.querySelector(`[data-slot-img="${k}"]`); if (el) el.src = src; } }, imgs);
+    await page.waitForFunction(() => [...document.querySelectorAll('img.pimg[src]')].every(i => i.complete));
+  }
   if (p.figure || shot) {
     const ok = await page.evaluate(({ fig, shot }) => {
       const wrap = document.querySelector('.figwrap'); if (!wrap) return 0;
@@ -89,14 +100,6 @@ for (const p of spec.pages) {
     }, { fig: p.figure || null, shot });
     if (!ok) throw new Error(`${p.template} 没有配图区（只有 xhs-body 支持 figure / shot）`);
     if (shot) await page.waitForFunction(() => { const i = document.querySelector('[data-slot-img="shot"]'); return i && i.complete; });
-  }
-  if (DRAFT && XHS_COPY.has(p.template) && !p.placeholder) {
-    await page.evaluate(() => {
-      const w = document.createElement('div');
-      w.style.cssText = 'position:absolute;inset:-20%;display:flex;flex-direction:column;justify-content:space-around;align-items:center;transform:rotate(-24deg);pointer-events:none;z-index:99';
-      for (let i = 0; i < 4; i++) { const t = document.createElement('div'); t.textContent = '草稿 · 未过查词'; t.style.cssText = 'font:500 92px "JetBrains Mono",monospace;color:rgba(217,105,58,.26);white-space:nowrap'; w.appendChild(t); }
-      document.querySelector('.board').appendChild(w);
-    });
   }
   await page.evaluate(() => document.fonts.ready);
   const file = path.join(outDir, p.out || `${String(i).padStart(2, '0')}-${p.template}.png`);

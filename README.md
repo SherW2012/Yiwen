@@ -22,7 +22,9 @@
 - 每个主题都要重新画、重新写的：封面插画、正文图解、标题和正文。
 - 切忌两篇用同一张图、同一段话。
 
-**小红书要先过审再出图。** 小红书会审核图上的字和笔记正文，所以写完先跑违禁词预筛，再用零克查词核对，用户确认后才出正式图（见 [`design/XHS-REVIEW.md`](design/XHS-REVIEW.md)）。X 不需要这一步。
+**小红书要过违禁词这一关。** 小红书会审核图上的字和笔记正文：写完先跑本地预筛，清零后直接出图；发布前再用零克查词复核，命中了就微调重出（见 [`design/XHS-REVIEW.md`](design/XHS-REVIEW.md)）。X 不需要这一步。
+
+**新闻封面要具体。** 封面是钩子：一眼看懂「谁对谁做了什么」。新闻用对阵封面，左右两方加中间的动词；抽象插画只用于概念和观点。封面图区里只用英文，中文写在标题和图注里。
 
 **另一句同样重要：写文案和做设计是两码事。**
 - 画面可以克制、留白，可以有手作感和胶片感。
@@ -46,7 +48,7 @@ design/
 ├── tokens.json       颜色、字体、尺寸、滤镜参数（唯一数据源）
 ├── templates/        11 个纯 HTML 模板：小红书（封面 / 文字封面 / 正文 / 尾页）、X（单图 / 横幅）、
 │                     X Article（插画封面 / 文字封面 / 正文图解空白画布）、头像、主页背景
-├── scripts/render.mjs  文案 JSON → PNG（Playwright；小红书需先过审，或用 --draft 出草稿）
+├── scripts/render.mjs  文案 JSON → PNG（Playwright；小红书会先跑本地违禁词预筛）
 ├── scripts/check-xhs.mjs  小红书违禁词预筛；--export 导出待查文字
 ├── assets/           标志 SVG、X 头像
 ├── examples/         示例：cellgemma.json（小红书）、cellgemma-x-article.json（X Article），只示范写法，不要照搬画面和句子

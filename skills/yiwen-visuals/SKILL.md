@@ -74,7 +74,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 各模板的 slot：
 
-- **xhs-cover**：`no` `tag` `date` `caption` `title` `lede` `page`；照片用 `photo`
+- **xhs-cover**：`no` `tag` `date` `caption` `title` `lede` `page`；照片用 `photo`；对阵封面用 `"visual": "pair"` + `pair-*` + `images`（见 3.3）。标题过长会自动缩小字号
 - **xhs-text**：`no` `tag` `label` `title` `accent` `english` `page`
 - **xhs-body**：`no` `page` `section` `heading` `body` `key1`–`key4` `key1-label`–`key4-label` `quote`；可选配图 `figure` 或 `shot` + `shot-caption`（见 3.4）
 - **xhs-end**：`no` `page` `p1` `p2` `p3`（记住三点）`take`（我的判断）`date`。写法见 yiwen-copywriting 的「尾页怎么写」；缺任何一项，渲染时都会报错
@@ -86,6 +86,40 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 - 日期戳的格式是 `'YY MM DD`。
 - 页码写成 `01 / 07`。
 - `quote` 和要点行留空（`""`）时，整块会自动隐藏。
+
+## 3.3 封面是钩子：新闻封面要具体
+
+封面只有一个任务：**让人一眼看懂「谁对谁做了什么」，然后想点进来。** 抽象插画再好看，读者看不懂就不会点。按内容选封面：
+
+| 内容 | 封面 | 写法 |
+|---|---|---|
+| 新闻：A 对 B 做了什么（供应、收购、起诉、合作、断供） | **对阵封面**：左右两张纸卡片放当事双方，中间手绘箭头写动词 | `"visual": "pair"`；slots `pair-left` `pair-left-note` `pair-right` `pair-right-note` `pair-verb` `pair-verb-old`（被推翻的旧动作，会画删除线） |
+| 新产品、新功能 | 真实产品截图 | `photo` |
+| 只有一个主体的新闻 | 对阵封面只放一边，或者画出它最关键的结构 | `pair` 或 `illu` |
+| 概念、观点 | 抽象插画，或文字封面 | `illu` / `xhs-text` |
+
+**卡片里放什么：**
+- **优先放官方 logo、人物的官方照片**：`"images": {"left": "a.png", "right": "b.png"}`，原样嵌入纸卡片。
+- **不重画、不改色、不变形** logo；**真人只用真实照片**，不用 AI 生成、描摹或风格化重画。
+- 没有图片时，卡片里显示名字大字（`pair-left` / `pair-right`），也已经足够直观。
+- `-note` 写一句英文身份说明（如 `ex-Cursor · SpaceX`），≤ 18 个字符。
+
+**封面图区里只用英文。** 图里的中文显得廉价。卡片名字、身份说明、箭头上的动词都写英文，和信息条「01-LAB · NEWS」同一种语言：
+- 动词用大写等宽字，1–2 个词：`SUPPLY RESUMED` `CUT OFF` `ACQUIRED` `SUED` `PARTNERED` `OPEN-SOURCED` `LAUNCHED` `BANNED`。
+- 中文信息写在图外：标题、引子、图注（如「12 月 2 日：OpenAI 撤回断供决定」）。
+- 渲染脚本会检查：封面图区出现中文就报错，不出图。
+
+**自检：** 遮住标题，只看封面画面，能说出是「谁」和「谁」吗？说不出来就换。
+
+示例：
+```json
+{"template": "xhs-cover", "visual": "pair",
+ "slots": {"pair-left": "OpenAI", "pair-left-note": "GPT-6 · Astra",
+           "pair-right": "Grok Build", "pair-right-note": "ex-Cursor · SpaceX",
+           "pair-verb-old": "cut off", "pair-verb": "supply resumed",
+           "caption": "12 月 2 日：OpenAI 撤回断供决定",
+           "title": "OpenAI 撤回断供，<br>Grok Build 继续用 GPT-6"}}
+```
 
 ## 3.4 小红书正文页配图（可选）
 
@@ -165,7 +199,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 1. 读 `design/PHILOSOPHY.md` 和 `design/README.md`。
 2. 确认文案已经按 yiwen-copywriting 写好：事实核对过，每页只回答一个问题，每页第一句是事实。
-   **小红书还要确认已经过审**：JSON 里有 `"wordcheck": "passed"`（用户确认零克查词清零后才会写上）。没有这一项，渲染脚本不出正式图，只能加 `--draft` 出带水印的草稿给用户看。X 不需要这一步。
+   **小红书**：渲染时会自动跑本地违禁词预筛，必须改的词清零才出图。出完图，发布前用零克查词复核；命中了就改 JSON，重出那几张。X 不需要这一步。
 3. 安装 Playwright：`npm i playwright && npx playwright install chromium`。
 4. 为这一篇画新的封面插画和图解，写进文案 JSON，然后运行 `node design/scripts/render.mjs 文案.json out/`。要高清就设 `"scale": 2`。
 5. **逐张打开 PNG 检查：**
@@ -190,3 +224,4 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 - 照抄歌词做 slogan
 - 「零一界」这个名字
 - 头像里把人放在红太阳正前方（像日本国旗）
+- 封面图区里写中文（比如箭头上写「继续供应」）：显得廉价，改用英文

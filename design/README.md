@@ -284,7 +284,7 @@ slogan 讲"我们为什么出发"：对未来有希望。初衷讲"我们为谁�
 
 | 模板 | 结构（从上到下） | slots |
 |---|---|---|
-| `xhs-cover` 图文封面 | 信息条 → 图区 936×600（插画或照片，右下日期戳）→ 图注 → 标题 → 引子 → 页脚（标志 + 账号名 + 页码） | `meta` `no` `tag` `date` `caption` `title` `lede` `account` `page`；图片用 `photo` |
+| `xhs-cover` 图文封面 | 信息条 → 图区 936×600（对阵卡片、照片或插画，右下日期戳）→ 图注 → 标题（太长自动缩小）→ 引子 → 页脚（标志 + 账号名 + 页码） | `meta` `no` `tag` `date` `caption` `title` `lede` `account` `page`；图片用 `photo`；对阵封面用 `"visual": "pair"` + `pair-*` slots + `images`（见 8.0 节） |
 | `xhs-text` 文字封面 | 大标志（左上 440px）→ 信息条 → 小标签 → 大标题 → 强调句（账号色）+ 手绘下划线 → 英文副句 → 页脚 | `meta` `no` `tag` `label` `title` `accent` `english` `account` `page` |
 | `xhs-body` 正文页 | 信息条 → 章节号（账号色）→ 小标题 + 下划线 → 正文 → 最多 4 行要点 →（可选）配图 →（可选）小标志 + 金句 → 底部账号名与英文 slogan | `meta` `no` `page` `section` `heading` `body` `key1`–`key4` `key1-label`–`key4-label` `quote` `account`；配图用 `figure`（图解）或 `shot` + `shot-caption`（截图），见 8.1 节 |
 | `xhs-end` 尾页 | 场景插画（地平线在 1060）→ 信息条 → 记住三点（3 行）→ 我的判断 + 下划线 → 账号名 + 日期戳 | `meta` `no` `page` `p1` `p2` `p3` `take` `account` `date`；写法见 WRITING.md 7.5 节 |
@@ -385,6 +385,33 @@ X Article 的封面和正文配图是一整套，见下一节 7.3。
 ---
 
 ## 8. 插图规则：怎么画一张新的
+
+## 8.0 封面是钩子：新闻封面要具体
+
+**封面只有一个任务：让人一眼看懂「谁对谁做了什么」，然后想点进来。** 抽象插画再好看，读者看不懂就不会点。所以按内容选封面：
+
+| 内容 | 封面画面 | 怎么做 |
+|---|---|---|
+| **新闻：A 对 B 做了什么**（供应、收购、起诉、合作、断供） | **对阵封面**：左右两张纸卡片放当事双方，中间手绘箭头 + 动词 | `"visual": "pair"`，slots：`pair-left` `pair-left-note` `pair-right` `pair-right-note` `pair-verb`（英文动词，账号色块）`pair-verb-old`（可选：被推翻的旧动作，会画删除线，比如 `CUT OFF` → `SUPPLY RESUMED`） |
+| **新产品、新功能** | 真实产品截图或界面照片 | `photo` |
+| **一个主体的新闻**（某模型发布） | 对阵封面只放一边，或者用最能说明它的那个结构做插画（比如 Ergo 的「二十盏灯只亮一盏」） | `pair` 或 `illu` |
+| **概念、观点** | 抽象插画（光、窗、地平线） | `illu`，或者用文字封面 `xhs-text` |
+
+**卡片里放什么：**
+- **优先放官方 logo 或人物的官方照片**（新闻图片、官方资料图）。写 `"images": {"left": "openai-logo.png", "right": "grok-build-logo.png"}`，模板会原样嵌进纸卡片。
+- **原样使用**：不重画 logo，不改颜色和形状，不拼接变形。
+- **真人只用真实照片**：不用 AI 生成、描摹或「风格化重画」真人的样子。
+- **没有图片时**，卡片里会显示名字大字（`pair-left` / `pair-right`）。这已经比抽象画直观。
+- 卡片底部的小字（`-note`）写一句英文身份说明，比如 `ex-Cursor · SpaceX`。
+
+**封面图区里只用英文。** 图里的中文显得廉价，所以卡片名字、身份说明、箭头上的动词都写英文，和信息条上的「01-LAB · NEWS」同一种语言：
+- 动词用大写等宽字，1–2 个词：`SUPPLY RESUMED` `CUT OFF` `ACQUIRED` `SUED` `PARTNERED` `OPEN-SOURCED` `LAUNCHED` `BANNED`。两个词会自动排成两行。
+- 身份说明（`-note`）也写英文，比如 `ex-Cursor · SpaceX`、`GPT-6 · Astra`，最多 18 个字符。
+- 中文信息写在图外：标题、引子、图注。比如「12 月 2 日：OpenAI 撤回断供决定」写在图注里。
+- 渲染脚本会检查：封面图区（对阵卡片，以及封面插画里的 `<text>`）出现中文就报错，不出图。
+
+**自检：** 遮住标题，只看封面画面，能说出「谁」和「谁」吗？说不出来，就换封面。
+
 
 **每个主题的图都不一样。** 统一的是标志、风格和零件，不是图本身（见 PHILOSOPHY.md 1.5 节）。
 
@@ -512,12 +539,12 @@ npm i playwright && npx playwright install chromium
 - 完整例子见 `examples/cellgemma.json`（小红书）和 `examples/cellgemma-x-article.json`（X Article）。示例只示范写法，画面和句子不要照搬。
 - 只看模板样张时，可以在那一页写 `"placeholder": true`；正式出图不要写。
 
-### 10.2.5 小红书：先过审，再出图
+### 10.2.5 小红书：一遍出图，发布前复核
 
-小红书会审核图片里的字，所以小红书要分两步出图（X 不需要）：
-1. 写完文案（图上文字 + `note` 短文案）后，运行 `node scripts/check-xhs.mjs 文案.json`，必须改的词清零。
-2. 运行 `node scripts/check-xhs.mjs 文案.json --export`，把导出的文字交给用户，到零克查词（lingkechaci.com，小红书词库）检测。能操作浏览器的 agent，可以在用户登录后自己去查。
-3. 过审标准是违禁词为 0、敏感词不超过 5 个。用户确认后，在 JSON 里写 `"wordcheck": "passed"`，再出正式图。在这之前，只能用 `--draft` 出带水印的草稿。
+小红书会审核图片里的字（X 不需要）：
+1. 写完文案（图上文字 + `note` 短文案），本地预筛清零，然后直接出正式图。渲染时也会自动再查一遍。
+2. 发布前用 `--export` 导出文字，放进零克查词（lingkechaci.com，小红书词库）复核。标准：违禁词为 0，敏感词不超过 5 个。
+3. 命中了就改 JSON 里那几个词，重新出那几张图。
 
 完整规则、词表和替换方法见 `XHS-REVIEW.md`。
 
@@ -584,13 +611,14 @@ yiwen-design-kit/
 │   ├── mark-lab.svg / mark-frames.svg / mark-diary.svg
 │   ├── mark-*-noground.svg
 │   └── avatar/x-avatar.png   X 头像（真人插画像，品牌配色）
-├── scripts/render.mjs     文案 JSON → PNG（小红书需要先过审，或用 --draft 出草稿）
+├── scripts/render.mjs     文案 JSON → PNG（小红书会先跑本地违禁词预筛）
 ├── scripts/check-xhs.mjs  小红书违禁词预筛；--export 导出待查文字
 ├── examples/
 │   ├── cellgemma.json     文案改写示例（对照 WRITING.md 第 9 节）。只示范写法，没做小红书违禁词处理
 │   ├── cellgemma-x-article.json  X Article 封面 + 3 张图解示例
 │   ├── ergo.json          小红书完整示例：已过本地预筛、带短文案 note，正文页配图、新版尾页
-│   └── ergo-x-article.json  X Article 示例：和 CellGemma 完全不同的画面
+│   ├── ergo-x-article.json  X Article 示例：和 CellGemma 完全不同的画面
+│   └── grok-build-cover.json  对阵封面示例（新闻：谁对谁做了什么）
 └── previews/              每个模板的渲染样张
 ```
 
