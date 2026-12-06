@@ -38,7 +38,12 @@ if (spec.pages.some(p => XHS_COPY.has(p.template) && !p.placeholder)) {
 }
 fs.mkdirSync(outDir, { recursive: true });
 
-const browser = await chromium.launch();
+let browser;
+try { browser = await chromium.launch(); }
+catch {
+  try { browser = await chromium.launch({ channel: 'chrome' }); }
+  catch { browser = await chromium.launch({ channel: 'msedge' }); }
+}
 let i = 0;
 for (const p of spec.pages) {
   i += 1;
@@ -53,29 +58,33 @@ for (const p of spec.pages) {
   await page.addInitScript(d => { window.YIWEN = d; }, data);
   await page.goto(pathToFileURL(path.join(KIT, 'templates', `${p.template}.html`)).href, { waitUntil: 'networkidle' });
   const art = p.illu || p.svg;   // x-figure 用 "svg"，封面用 "illu"，效果一样
-  // 尾页的「记住三点」和「我的判断」不能留着模板占位文字
+  // 尾页必须有核心观点（take），不再强制空泛的三点总结
   if (p.template === 'xhs-end' && !p.placeholder) {
     const sl = p.slots || {};
-    const miss = ['p1', 'p2', 'p3', 'take'].filter(k => sl[k] === undefined);
-    if (miss.length) throw new Error(`xhs-end：缺少 ${miss.join('、')}。尾页 = 记住三点（p1–p3，从事实卡里取：是什么 / 最关键的数字 / 最大的局限）+ 我的判断（take）。写法见 WRITING.md 7.5 节；某一点确实不需要就写空字符串。`);
+    if (!sl.take) throw new Error('xhs-end：缺少 take（尾页核心观点标题）。');
   }
   // 每一篇的图都必须是这一篇自己的。模板里自带的插画只是占位，不能直接发出去。
-  const NEEDS_ART = { 'xhs-cover': 'illu（或 photo，或 "visual": "pair" 对阵封面）', 'x-post': 'illu（或 photo）', 'x-article': 'illu', 'x-article-illu': 'illu', 'x-figure': 'svg' };
+  const NEEDS_ART = { 'xhs-cover': 'illu（或 photo，或 "visual": "pair" / "stage"）', 'x-post': 'illu（或 photo）', 'x-article': 'illu', 'x-article-illu': 'illu', 'x-figure': 'svg' };
   const isPair = p.visual === 'pair';
-  // 封面图区里不出现中文（看起来掉价）：对阵卡片的名字、身份说明、动词，以及封面插画里的文字，都用英文和数字。
+  const isStage = p.visual === 'stage' && Boolean(p.stage);
+  // 封面图区里不出现中文（看起来掉价）：对阵卡片的名字、身份说明、动词，以及封面插画/舞台里的文字，都用英文和数字。
   // 中文信息写在图外的标题、引子、图注里。
   const COVER_ART = new Set(['xhs-cover', 'x-post', 'x-article-illu', 'x-article']);
   if (COVER_ART.has(p.template) && !p.placeholder) {
     const CJK = /[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]/;
     const inArt = Object.entries(p.slots || {}).filter(([k]) => k.startsWith('pair-')).map(([k, v]) => [k, String(v)]);
     for (const m of String(art || '').matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)) inArt.push(['插画文字', m[1]]);
+    if (p.stage) inArt.push(['封面舞台文字', String(p.stage).replace(/<[^>]+>/g, ' ')]);
     const bad = inArt.filter(([, v]) => CJK.test(v));
     if (bad.length) throw new Error(`${p.template}：封面图区里不能有中文 → ${bad.map(([k, v]) => `${k}「${v}」`).join('，')}。` +
       '请改成英文（动词用大写等宽，如 RESUMED / ACQUIRED / SUED / PARTNERED / OPEN-SOURCED）；中文写在标题、引子或图注里。');
   }
-  if (NEEDS_ART[p.template] && !art && !p.photo && !isPair && !p.placeholder) {
+  if (NEEDS_ART[p.template] && !art && !p.photo && !isPair && !isStage && !p.placeholder) {
     throw new Error(`${p.template}：没有传 ${NEEDS_ART[p.template]}。每个主题的图都不一样，模板自带的图只是占位，不能用来发布。` +
       `请按这篇的内容画一张新的；只是看模板样张时，才可以在这一页写 "placeholder": true。`);
+  }
+  if (isStage) {
+    await page.evaluate(html => { const el = document.querySelector('.stage'); if (el) el.innerHTML = html; }, p.stage);
   }
   if (art) {
     // 自定义插图：只替换 <svg class="illu"> 里 <defs> 之后的内容，保留墨线/纸形滤镜（id 见模板）。

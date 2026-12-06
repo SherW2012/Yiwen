@@ -60,9 +60,15 @@ design/
 ## 怎么用
 
 - **ChatGPT / Gemini 网页版：** 把对应的 `SKILL.md`、`design/WRITING.md`（写文案）或 `design/PHILOSOPHY.md`（做图）贴给它，或者把这个仓库的链接发给它。然后说：「按易闻的规范，把下面的素材写成小红书图文」。
-- **Claude Code / Codex / Gemini CLI 等能读仓库的 agent：**
+- **Claude Code / Codex / Gemini CLI / Antigravity 等能读仓库的 agent：**
   - 克隆本仓库，它会先读 [`AGENTS.md`](AGENTS.md)。
+  - Antigravity 用户可直接将本仓库放入 `~/.gemini/config/plugins/yiwen/`（仓库根目录已附带 [`plugin.json`](plugin.json)）。
   - Claude Code 也可以把 `skills/` 下的两个文件夹复制到 `.claude/skills/`，直接当 skill 用。
+- **v4.1 版式升级要点：**
+  - **封面自由舞台（`visual: "stage"`）**：保留 `pair` 双窗口用于双边对阵新闻，新增 `stage` 自由构图（档案手稿叠放、单主体聚焦、名人肖像拼贴等），并给封面图片加入正片叠底（`multiply`），白底 Logo/肖像无缝融入纸色卡片。
+  - **正文页自然阅读化**：取消默认四行表格式总结，改为 2–3 段流畅正文 + 下半屏真实截图或信息图解。
+  - **尾页对齐去落日**：取消居中落日插画与空泛三点总结，子标题位置/字号与正文页像素级对齐，统一沿用序号格式 `0N — 个人观点`。
+  - **渲染兜底**：`render.mjs` 在未下载 Playwright Chromium 时自动回退到本机 Chrome / Edge。
 - **出图：**
   ```bash
   npm i playwright && npx playwright install chromium

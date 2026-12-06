@@ -1,0 +1,13 @@
+{
+  "name": "yiwen",
+  "displayName": "易闻 · Yiwen",
+  "description": "易闻账号视觉与文案规范：包含干货文案撰写（yiwen-copywriting）和品牌风格出图（yiwen-visuals）两项技能，支持小红书图文、X 单图与 X Article。",
+  "logo": "design/assets/mark-lab.svg",
+  "author": "SherW2012",
+  "repository": "https://github.com/SherW2012/Yiwen",
+  "suggestedPrompts": [
+    "按易闻的规范，把这段素材写成小红书干货图文文案",
+    "用易闻视觉规范，把这份分页文案渲染成小红书套图",
+    "用易闻脚本检查这份小红书文案 JSON 的违禁词"
+  ]
+}

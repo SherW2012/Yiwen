@@ -5,13 +5,20 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 # 易闻 · 文案变成图
 
+> **配套文件位置**：下文提到的 `design/...` 与 `skills/...` 均位于本仓库根目录（相对本文件上两级 `../../`）。
+>
+> **小红书 v4.1 版式规范**：
+> 1. **封面只规范艺术形式，不锁死双窗口版式**：严格保持易闻手作纸感审美（灰绿/纸色平涂底、错位手绘墨线、单一陶土强调色、等宽英文标注、胶片橙日期戳、0.1 极淡颗粒），优先使用**企业官方 Logo、名人真实照片、论文/产品原件 + 明确事实标注**。`visual: "pair"`（双窗口）保留但**仅用于双边对阵/收购/起诉/合作新闻**；单主体发布、研究文稿、人物或观点类新闻，改用 `visual: "stage"`（配合 `stage` HTML 与 `images`）自由构图（如叠放档案手稿、单主卡+角标、人物肖像偏心拼贴等），避免篇篇雷同。
+> 2. **内页为「自然分段文字 + 实质配图」**：`xhs-body` 不填 `key1`–`key4` 表格式总结，改为 2–3 段 `<p>` 自然正文 + 下半屏充裕的真实截图（`shot`）或高信息量手绘结构图解（`figure`）。
+> 3. **尾页子标题高度与正文页完全一致，无落日、无空泛三点**：`xhs-end` 的 `section`（如 `05 — 个人观点`）、大标题（62px）、手绘下划线与正文行距已与 `xhs-body` 像素级对齐，统一纸色底、无正中大落日、无三点列表。
+
 这份 skill 只管画面。文字另有规矩，见 `skills/yiwen-copywriting/SKILL.md`。写文案和做设计是两码事：画面可以克制，文字必须是干货。如果拿到的还是原始素材，先按 yiwen-copywriting 整理成分页文案，再出图。
 
 ## ⚠ 先记住：统一的是风格，不是图
 
 每个主题的图都不一样。
 
-- **每篇都一样的：** 标志、账号色、字体、手作方法（平涂、墨线、错位、颗粒）、版式节奏、行文风格、slogan 和尾页日落。
+- **每篇都一样的：** 标志、账号色、字体、手作方法（平涂、墨线、错位、颗粒）、版式节奏、行文风格和 slogan。
 - **每篇都要重新画的：** 封面插画、正文图解，以及图里画的东西和用的结构。
 - **CellGemma 画了一个细胞，是因为那篇讲细胞。** 下一篇讲 Agent、芯片、某个 App，就要从那篇的核心事实里找能画的东西，简化成几何形，再用这套风格画出来。
 - **切忌：**
@@ -65,7 +72,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 | 内容 | 模板 | 尺寸 |
 |---|---|---|
-| 小红书封面：新闻、工具、模型 | `xhs-cover`，配一张新插图 | 1080×1440 |
+| 小红书封面：新闻、工具、模型 | `xhs-cover`，按主题选舞台、双窗口、照片或专用插图 | 1080×1440 |
 | 小红书封面：纯观点 | `xhs-text` | 1080×1440 |
 | 人像号封面 | `xhs-cover`，配用户自己拍的照片（`photo`） | 1080×1440 |
 | 正文页 / 尾页 | `xhs-body` / `xhs-end` | 1080×1440 |
@@ -74,10 +81,10 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 
 各模板的 slot：
 
-- **xhs-cover**：`no` `tag` `date` `caption` `title` `lede` `page`；照片用 `photo`；对阵封面用 `"visual": "pair"` + `pair-*` + `images`（见 3.3）。标题过长会自动缩小字号
+- **xhs-cover**：`no` `tag` `date` `caption` `title` `lede` `page`；照片用 `photo`。自由构图用 `"visual": "stage"` + `stage` HTML，对阵封面用 `"visual": "pair"` + `pair-*`（见 3.3）。标题过长会自动缩小字号
 - **xhs-text**：`no` `tag` `label` `title` `accent` `english` `page`
-- **xhs-body**：`no` `page` `section` `heading` `body` `key1`–`key4` `key1-label`–`key4-label` `quote`；可选配图 `figure` 或 `shot` + `shot-caption`（见 3.4）
-- **xhs-end**：`no` `page` `p1` `p2` `p3`（记住三点）`take`（我的判断）`date`。写法见 yiwen-copywriting 的「尾页怎么写」；缺任何一项，渲染时都会报错
+- **xhs-body**：`no` `page` `section` `heading` `body`，金句可填 `quote`。配图用 `figure` 或 `shot` + `shot-caption`（见 3.4）。
+- **xhs-end**：`no` `page` `section` `take` `body` `date`，来源可填 `cta`。渲染要求提供 `take`，写法见 yiwen-copywriting 的「尾页怎么写」。
 - **x-post**：`no` `tag` `title` `lede` `date`；照片用 `photo`
 
 填写约定：
@@ -85,7 +92,7 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 - 换行写 `<br>`。
 - 日期戳的格式是 `'YY MM DD`。
 - 页码写成 `01 / 07`。
-- `quote` 和要点行留空（`""`）时，整块会自动隐藏。
+- 正文和尾页的 `body` 用 `<p>...</p>` 分段。`quote` 或 `cta` 留空时，对应区块自动隐藏。
 
 ## 3.3 封面是钩子：新闻封面要具体
 
@@ -95,10 +102,12 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
 |---|---|---|
 | 新闻：A 对 B 做了什么（供应、收购、起诉、合作、断供） | **对阵封面**：左右两张纸卡片放当事双方，中间手绘箭头写动词 | `"visual": "pair"`；slots `pair-left` `pair-left-note` `pair-right` `pair-right-note` `pair-verb` `pair-verb-old`（被推翻的旧动作，会画删除线） |
 | 新产品、新功能 | 真实产品截图 | `photo` |
-| 只有一个主体的新闻 | 对阵封面只放一边，或者画出它最关键的结构 | `pair` 或 `illu` |
+| 单主体发布、研究文稿、人物 | 以产品界面、论文原件或人物照片为主视觉 | `"visual": "stage"` + `stage` HTML |
 | 概念、观点 | 抽象插画，或文字封面 | `illu` / `xhs-text` |
 
-**卡片里放什么：**
+自由构图可以在 `stage` HTML 中写 `<img data-slot-img="focus" alt="">`，再设 `"images": {"focus": "图片路径"}`。图片路径相对文案 JSON。
+
+**卡片素材**
 - **优先放官方 logo、人物的官方照片**：`"images": {"left": "a.png", "right": "b.png"}`，原样嵌入纸卡片。
 - **不重画、不改色、不变形** logo；**真人只用真实照片**，不用 AI 生成、描摹或风格化重画。
 - 没有图片时，卡片里显示名字大字（`pair-left` / `pair-right`），也已经足够直观。
@@ -121,9 +130,9 @@ description: Turn finished copy into 易闻-style images (小红书 carousels, X
            "title": "OpenAI 撤回断供，<br>Grok Build 继续用 GPT-6"}}
 ```
 
-## 3.4 小红书正文页配图（可选）
+## 3.4 小红书正文页配图
 
-正文页不一定全是字。图比文字更好懂时，可以在要点下面加一张配图；**内容不需要，就不要硬加。** 一页最多一张；有配图的页面，要点最好减到 2–3 行，和图重复的那行删掉。
+正文下方放一张真实截图或结构图解，优先展示正文提到的界面、数据或流程。
 
 | 类型 | 什么时候用 | 怎么做 |
 |---|---|---|
