@@ -1,0 +1,24 @@
+{
+  "name": "yiwen",
+  "version": "1.0.0",
+  "description": "易闻的账号视觉与文案规范，供 AI 照着做图、写文案。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SherW2012/Yiwen.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SherW2012/Yiwen/issues"
+  },
+  "homepage": "https://github.com/SherW2012/Yiwen#readme",
+  "dependencies": {
+    "playwright": "^1.64.0"
+  }
+}

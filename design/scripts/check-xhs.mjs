@@ -79,6 +79,23 @@ export function check(spec) {
   const emoji = (body.match(/\p{Extended_Pictographic}/gu) || []).length;
   if (emoji > WORDS.limits['emoji_max_in_note']) warn.push({ cat: 'emoji 太多', word: `${emoji} 个`, where: '短文案 · 正文', ctx: `建议不超过 ${WORDS.limits['emoji_max_in_note']} 个` });
   if (note.title && [...note.title].length > WORDS.limits['note_title_max']) block.push({ cat: '标题超长', word: `${[...note.title].length} 字`, where: '短文案 · 标题', ctx: `小红书标题不超过 ${WORDS.limits['note_title_max']} 字` });
+  // 全篇（图上+短文案）高频敏感单字密度限制（仅小红书）：可以用，但不宜密集堆砌
+  for (const [ch, hint] of [
+    ['习', '可用 RL / 后训练 等自然替代，避免密集出现'],
+    ['首', '可用 头一回 / 研究负责人 / 居前 等自然替代，避免密集出现'],
+  ]) {
+    const max = WORDS.limits[`${ch}_max_in_post`];
+    if (max === undefined || allow.has(ch)) continue;
+    let total = 0;
+    const spots = [];
+    for (const { where, text } of items) {
+      const n = (text.match(new RegExp(ch, 'g')) || []).length;
+      if (n > 0) { total += n; spots.push(`${where}(${n})`); }
+    }
+    if (total > max) {
+      warn.push({ cat: '高频敏感字', word: `${ch}（共 ${total} 次）`, where: '全篇（图上+短文案）', ctx: `建议 ≤ ${max} 次（${hint}）；分布：${spots.slice(0, 6).join('、')}${spots.length > 6 ? '…' : ''}` });
+    }
+  }
   return { block, warn, scanned: items.length };
 }
 

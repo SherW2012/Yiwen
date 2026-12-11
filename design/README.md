@@ -286,7 +286,7 @@ slogan 讲"我们为什么出发"：对未来有希望。初衷讲"我们为谁�
 | `xhs-cover` 图文封面 | 信息条 → 图区 936×600（自由舞台、对阵卡片、照片或插画，右下日期戳）→ 图注 → 标题（太长自动缩小）→ 引子 → 页脚（标志 + 账号名 + 页码） | `meta` `no` `tag` `date` `caption` `title` `lede` `account` `page`；图片用 `photo`；自由舞台用 `"visual": "stage"` + `stage` HTML，对阵封面用 `"visual": "pair"` + `pair-*`（见 8.0 节） |
 | `xhs-text` 文字封面 | 大标志（左上 440px）→ 信息条 → 小标签 → 大标题 → 强调句（账号色）+ 手绘下划线 → 英文副句 → 页脚 | `meta` `no` `tag` `label` `title` `accent` `english` `account` `page` |
 | `xhs-body` 正文页 | 信息条 → 章节号 → 标题 + 下划线 → 2–3 段正文 → 配图 →（可选）金句 → 页脚 | `meta` `no` `page` `section` `heading` `body` `quote` `account`；配图用 `figure`（图解）或 `shot` + `shot-caption`（截图），见 8.1 节 |
-| `xhs-end` 尾页 | 信息条 → 章节号 `0N — 个人观点` → 判断标题 + 下划线 → 2–3 段正文 →（可选）来源 → 账号名 + 日期戳 | `meta` `no` `page` `section` `take` `body` `cta` `account` `date` |
+| `xhs-end` 尾页 | 信息条 → 章节号 `0N — 个人观点` → 判断标题 + 下划线 → 2–3 段正文 → 账号名 + 日期戳 | `meta` `no` `page` `section` `take` `body` `account` `date` |
 
 **一篇笔记的标准顺序：** 封面（图文或文字二选一）→ 正文页 × N → 尾页。页码写成 `01 / 07`。
 
@@ -495,7 +495,7 @@ X Article 标题：两行以内
 - **标题写清楚是什么事。** 只看标题，读者就能说出发生了什么。例：「谷歌开源细胞模型：先让 AI 替细胞试药。」
 - **同一个意思只说一次。** 删掉一页，读者会少知道什么？说不出来就删。
 - **金句可选。** 留空时模板会隐藏这一块。
-- **尾页写个人观点。** `section` 沿用前文编号，`take` 写立场，`body` 分段说明理由和边界，`cta` 可附来源。见 [文案技能](../skills/yiwen-copywriting/SKILL.md) 的「尾页怎么写」。
+- **尾页写个人观点。** `section` 沿用前文编号，`take` 写立场，`body` 分段说明理由和边界，尾页不放来源框。见 [文案技能](../skills/yiwen-copywriting/SKILL.md) 的「尾页怎么写」。
 - 不用：慢 / 慢生活 / slowly；震惊 / 炸裂 / 颠覆 / 封神；emoji；连用感叹号；也不用「入口」「方向」「赋能」这类空词。
 
 ### 9.3 信息条
